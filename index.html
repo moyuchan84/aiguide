@@ -6,49 +6,7 @@
 <title>AI 분식집</title>
 <meta name="claude:search" content="온 가족이 휴대폰으로 함께 AI를 배우는 한국어 실습 페이지. 타이머가 있는 2시간 코스(팀 짜기, 종이 놀이, 주문서 만들기, 상장)와 분식집 그림으로 프롬프트, 에이전트, Skills, MCP를 설명하는 자세한 안내가 이어져 있다. 빨강, 노랑, 초록의 분식집 그림. 가족 워크숍 진행 도구, AI 입문 가이드.">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1512,#fbeee8);--soft:light-dark(#6d4a43,#d3b3a9);--red:light-dark(#c9241a,#a51d15);--redtx:light-dark(#b81d14,#ff8d7c);--mint:light-dark(#d3ebdc,#1f3b30);--mintink:light-dark(#0f4430,#c3ecd5);--yel:#ffd23f;--line:light-dark(#e6d3cc,#4b332d);--card:light-dark(#fff6f0,#2a1c18)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{font-size:17px;scroll-padding-top:84px}html.big{font-size:21px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
-h1,h2,h3,.dh{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.1rem,6vw,3rem)}h2{font-size:clamp(1.7rem,4.4vw,2.3rem);margin-bottom:.5rem}h3{font-size:1.35rem;margin:0 0 .3rem}
-p{margin:0 0 .9rem;max-width:42em}ul,ol{margin:0 0 .9rem;padding-left:1.25em}li{margin:.3rem 0}a{color:var(--redtx)}
-[hidden]{display:none!important}
-.band{padding:clamp(26px,4.5vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.grid{display:grid;gap:24px 34px}
-@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.wide{grid-template-columns:7fr 5fr}.three{grid-template-columns:repeat(3,1fr)}}
-button,.btn{font:500 1rem/1.25 "Noto Sans KR",sans-serif;min-height:48px;padding:10px 18px;border-radius:26px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button[aria-pressed=true],.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}#dt{outline:none}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input,textarea{font:1rem/1.5 "Noto Sans KR",sans-serif;min-height:48px;width:100%;padding:9px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin:.3rem 0 .8rem}textarea{min-height:96px;resize:vertical}label{font-weight:700}
-input[type=checkbox]{width:26px;min-height:26px;height:26px;margin:0;accent-color:#c9241a}
-.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:10px 0;font-weight:400;border-bottom:1px solid #2a151233}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#2a1512,#0f0908);color:#fbeee8;padding:16px;border-radius:12px;font:.94rem/1.65 "Noto Sans KR",sans-serif;margin:0 0 .8rem}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:6px max(3vw,10px)}
-.top button{border:0;padding:8px 11px;border-radius:12px}.top button[aria-current=page]{color:var(--redtx);font-weight:700}.top .dh{font-size:1.25rem;margin-right:auto;padding-left:6px}
-.home{background:var(--red);color:#fff}svg{display:block;width:100%;height:auto}.stage{border-radius:14px;overflow:hidden}
-svg text{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:27px}.hot{cursor:pointer}.halo{opacity:0;fill:none;stroke:#ffd23f;stroke-width:7}.hot:hover .halo,.hot:focus .halo{opacity:1}.hot:focus{outline:none}
-.doors{display:grid;gap:14px;margin-top:20px}@media(min-width:620px){.doors{grid-template-columns:1fr 1fr}}
-.door{display:block;text-align:left;border:0;border-radius:16px;padding:20px 22px;font:inherit;color:#2a1512;background:var(--yel);line-height:1.6}.door+.door{background:#fff}.door .dh{font-size:1.6rem;display:block;margin-bottom:4px}
-.yel{background:var(--yel);color:#2a1512}.yel a{color:inherit}.yel button.pri{background:#2a1512;color:#fff;border-color:#2a1512}.yel .tool button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mint{background:var(--mint);color:var(--mintink)}
-.clock{font:400 clamp(3.2rem,15vw,6rem)/1 "Do Hyeon",sans-serif;font-variant-numeric:tabular-nums}
-.track{display:flex;gap:5px;margin:14px 0}.track button{flex:1 1 0;min-height:46px;padding:4px 2px;border-radius:9px;font-size:.82rem;border-color:#2a1512;overflow:hidden}.track button[aria-current=step]{background:#c9241a;color:#fff;border-color:#c9241a}.track button.done{background:#2a151226}
-@media(max-width:620px){.track button span{display:none}}
-.say{border-left:0;background:var(--mint);color:var(--mintink);border-radius:14px;padding:16px 18px;margin:0 0 1.1rem;font-size:1.08rem}.say b{display:block;font:400 1.05rem/1.4 "Do Hyeon",sans-serif}
-.tool{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px;margin-bottom:20px}
-.chips button{background:var(--bg);color:var(--redtx);border-color:var(--red)}
-.team{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.team div{background:var(--yel);color:#2a1512;border-radius:12px;padding:12px 14px}.team b{display:block;font:400 1.15rem/1.4 "Do Hyeon",sans-serif}
-.pic{background:#fff;border-radius:12px;border:2px solid var(--ink);max-width:340px;margin-bottom:12px}
-.award{background:#fffaf0;color:#2a1512;border:10px solid #c9241a;outline:3px solid #ffd23f;outline-offset:-16px;border-radius:8px;padding:38px 26px;text-align:center;max-width:460px}.award p{margin:8px auto}.award .dh{font-size:2.1rem}
-.con{padding:30px 0;border-bottom:1px solid var(--line)}.con h3{font-size:1.7rem}.vs{display:grid;gap:10px;margin-bottom:.9rem}@media(min-width:620px){.vs{grid-template-columns:1fr 1fr}}.vs div{border-radius:12px;padding:12px 16px;background:var(--card)}.vs div+div{background:var(--mint);color:var(--mintink)}.vs b{display:block}
-.back{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--yel);color:#2a1512;padding:10px max(4vw,14px);display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid #2a1512}.back button{background:#2a1512;color:#fff;border-color:#2a1512}.back .dh{font-size:1.2rem}
-dialog{border:0;border-radius:18px 18px 0 0;padding:0;width:min(680px,100%);max-width:100%;max-height:86dvh;margin:auto auto 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1b1210b0}dialog .b{padding:24px 22px 20px;overflow:auto}dialog h3{font-size:1.7rem}
-@media(min-width:760px){dialog{margin:auto;border-radius:18px}}
-.road{columns:1}@media(min-width:760px){.road{columns:2;column-gap:40px}}.road div{break-inside:avoid;margin-bottom:18px}
-.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.hit{background:var(--mint);color:var(--mintink);border-radius:10px;padding:10px 14px;margin-bottom:8px}.hit b{display:block}mark{background:#ffd23f;color:#2a1512;border-radius:3px}
-.ctx div{border-radius:10px;padding:10px 14px;margin-bottom:8px;border:2px dashed var(--line);color:var(--soft)}.ctx div.on{border:2px solid var(--ink);background:var(--bg);color:var(--ink)}.ctx b{display:block}
-small{font-size:.86rem;color:var(--soft)}.yel small,.mint small{color:inherit}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><span class="dh">AI 분식집</span><button data-go="home">처음</button><button data-go="party">2시간</button><button data-go="shop">자세히</button><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
@@ -109,7 +67,7 @@ small{font-size:.86rem;color:var(--soft)}.yel small,.mint small{color:inherit}
 <div><h3>3. 나란히 놓고 채점하기</h3><p>두 결과에 1점씩 매겨 보세요.</p><div id="sg"></div><p id="sr" aria-live="polite" style="margin-top:12px"></p>
 <h3>4. 레시피 고치기</h3><p>빠진 것이 있으면 순서나 약속에 한 줄을 더하고 다시 해 봅니다. Skill이 아예 안 불렸다면 ‘언제 꺼내나’를 고치거나 “우리 집 Skill을 써서”라고 직접 말합니다.</p>
 <h3>조심할 것</h3><p>남이 만든 Skill은 올리기 전에 내용을 읽습니다. 비밀번호나 API 키는 적지 않습니다.</p></div></div></div></div>
-<div class="band mint" id="mcplab"><div class="in"><h2>실습: 배달문 하나 열어 보기</h2><div class="grid two"><ol><li><strong>먼저 없이:</strong> “이번 주말에 내가 비는 시간은 언제야?”라고 묻습니다. AI는 내 일정을 모릅니다.</li><li><strong>문 열기:</strong> claude.ai 대화창의 + 버튼에서 Connectors를 골라 캘린더를 연결합니다. 웹에서 연결해 두면 휴대폰 앱에서도 쓸 수 있습니다.</li><li><strong>같은 질문을 다시:</strong> 이제 실제 일정을 읽고 답합니다. 캘린더를 열어 맞는지 확인합니다.</li><li><strong>문 닫기:</strong> 다 쓴 연결은 그 대화에서 끕니다.</li></ol><div><h3>문을 열기 전 세 가지 질문</h3><ul><li>누가 만든 연결인가요? 모르는 곳이면 열지 않습니다.</li><li>읽기만 하나요, 바꾸거나 보낼 수도 있나요?</li><li>가족에게 보여도 되는 내용인가요? 화면을 함께 볼 때는 개인 일정이 드러납니다.</li></ul><p>무료 요금제에서 직접 주소를 넣는 맞춤 커넥터는 한 개까지입니다. API 연결 실습은 키와 요금이 필요해 다음 단원에서 엽니다.</p></div></div></div></div>
+<div class="band mint" id="mcplab"><div class="in"><h2>실습: 배달문 하나 열어 보기</h2><div class="grid two"><ol><li><strong>먼저 없이:</strong> “이번 주말에 내가 비는 시간은 언제야?”라고 묻습니다. AI는 내 일정을 모릅니다.</li><li><strong>문 열기:</strong> claude.ai 대화창의 + 버튼에서 Connectors를 골라 캘린더를 연결합니다. 웹에서 연결해 두면 휴대폰 앱에서도 쓸 수 있습니다.</li><li><strong>같은 질문을 다시:</strong> 이제 실제 일정을 읽고 답합니다. 캘린더를 열어 맞는지 확인합니다.</li><li><strong>문 닫기:</strong> 다 쓴 연결은 그 대화에서 끕니다.</li></ol><div><h3>문을 열기 전 세 가지 질문</h3><ul><li>누가 만든 연결인가요? 모르는 곳이면 열지 않습니다.</li><li>읽기만 하나요, 바꾸거나 보낼 수도 있나요?</li><li>가족에게 보여도 되는 내용인가요? 화면을 함께 볼 때는 개인 일정이 드러납니다.</li></ul><p>무료 요금제에서 직접 주소를 넣는 맞춤 커넥터는 한 개까지입니다. API 연결 실습은 <a href="class.html#19">19장</a>에 있습니다.</p></div></div></div></div>
 <div class="band yel" id="raglab"><div class="in"><h2>실습: 우리 자료로 답하는 AI</h2>
 <p>AI는 우리 가게 규칙도, 할머니 레시피도 모릅니다. RAG는 AI를 새로 가르치지 않습니다. <strong>질문할 때마다 맞는 자료를 찾아 함께 보여 줄 뿐입니다.</strong> 질문을 골라 창고에서 무엇이 나오는지 보세요.</p>
 <div class="btns" id="rq" role="group" aria-label="질문 고르기"></div>
@@ -133,7 +91,7 @@ small{font-size:.86rem;color:var(--soft)}.yel small,.mint small{color:inherit}
 <div class="grid two"><ol><li><strong>창고 만들기:</strong> Supabase에 글 자료 표와 판매 표를 만듭니다.</li><li><strong>찾는 창구 만들기:</strong> 글을 찾는 기능과 판매량을 더하는 기능을 DB에 둡니다. 둘 다 읽기만 합니다.</li><li><strong>AI 연결:</strong> 질문을 받은 AI가 어느 창구를 쓸지 고릅니다.</li><li><strong>답 쓰기:</strong> 찾은 결과가 조리대에 올라가고, AI가 근거와 함께 답합니다.</li><li><strong>시험:</strong> 있는 질문, 숫자 질문, 자료에 없는 질문을 하나씩 해 봅니다. 없는 것을 없다고 하면 합격입니다.</li></ol>
 <div><p><a href="https://github.com/moyuchan84/aiguide/tree/main/examples/rag" target="_blank" rel="noopener">예제 코드와 실행 방법 보기</a></p><p>AI API 키와 사용료가 필요합니다. 비밀 키는 서버에만 두고, 찾은 자료가 AI 회사로 전송되니 손님 개인정보는 넣지 않습니다.</p><p><strong>더 똑똑하게:</strong> 자료가 많아지면 글의 뜻을 숫자로 바꿔 비슷한 것끼리 찾는 <strong>임베딩</strong>을 더합니다. ‘애기’로 물어도 ‘유치원생’ 자료가 나옵니다. Anthropic은 임베딩 모델을 따로 제공하지 않아 다른 회사 것을 함께 씁니다.</p></div></div>
 </div></div>
-<div class="band"><div class="in"><h2>다음에 열릴 단원</h2><p>더 깊은 실습은 준비하고 있습니다. 지금은 위 설명까지 볼 수 있습니다.</p><div class="road" id="road"></div></div></div>
+<div class="band"><div class="in"><h2>심화 단원 22개</h2><p>직접 만들고, 올리고, 자동으로 돌리는 단계입니다. 단원마다 눌러 보는 실습과 설치 안내가 있습니다.</p><div class="btns"><a class="btn pri" href="class.html">단원 고르기</a></div><div class="road" id="road"></div></div></div>
 </section>
 </main>
 <div class="back" id="back" hidden><span><span class="dh" id="bkt"></span></span><button data-go="party">2시간 코스로 돌아가기</button></div>
@@ -169,7 +127,7 @@ $('cons').innerHTML=CON.map(c=>`<article class="con" id="c-${c[0]}">${conHTML(c,
 $('toc').innerHTML=CON.map(c=>`<button data-go="c-${c[0]}">${c[1]}</button>`).join('');
 const open=k=>{$('dc').innerHTML=conHTML(by(k));$('dc').firstChild.id='dt';$('dm').dataset.k=k;$('dlg').showModal();$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0};
 $('dx').onclick=()=>$('dlg').close();$('dm').onclick=()=>{$('dlg').close();go('c-'+$('dm').dataset.k)};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-$('road').innerHTML=[['메뉴 개발','아이디어를 기획서로, 언어와 구조 고르기, 살아 있는 문서'],['가게 열기','GitHub 장부, 게임 만들기, 인터넷에 올리기, 휴대폰 앱으로'],['직원 늘리기','PC와 폰 이어받기, Cowork, 브라우저 맡기기, 예약, 개인 비서'],['본사 시스템','앱의 종류, 데이터 그릇, API 키, 점수판 DB, AI 서비스'],['홍보실','묘사를 키우는 대본, 짧은 영상, 목소리와 자막'],['야간 연구소','AI 팀 짜기, 밤새 새 메뉴 만들기']].map(r=>`<div><h3>${r[0]}</h3>${r[1]}</div>`).join('');
+$('road').innerHTML=[[5,'메뉴 개발','아이디어를 기획서로, 언어와 구조 고르기, 살아 있는 문서'],[8,'가게 열기','GitHub 장부, 게임 만들기, 인터넷에 올리기, 휴대폰 앱으로'],[12,'직원 늘리기','PC와 폰 이어받기, Cowork, 브라우저 맡기기, 예약, 개인 비서'],[17,'본사 시스템','앱의 종류, 데이터 그릇, API 키, 점수판 DB, AI 서비스'],[22,'홍보실','묘사를 키우는 대본, 짧은 영상, 목소리와 자막'],[25,'야간 연구소','AI 팀 짜기, 밤새 새 메뉴 만들기']].map(r=>`<div><h3><a href="class.html#${r[0]}">${r[1]}</a></h3>${r[2]}</div>`).join('');
 
 // 주방 그림
 const kit=$('k1').querySelector('svg');Q('#awn',kit)[0].innerHTML=Array.from({length:12},(_,i)=>`<path d="M${i*60} 46h60v22a30 18 0 0 1-60 0z" fill="${i%2?'#fff':'#c9241a'}"/>`).join('');

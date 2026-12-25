@@ -1,0 +1,36 @@
+# 내 저장소의 .github/workflows/apk.yml 로 복사하면 GitHub가 APK를 만들어 줍니다.
+# 게임 파일이 저장소 맨 위에 있다고 가정합니다.
+name: APK 만들기
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: 웹 파일을 앱 상자에 담기
+        run: |
+          mkdir -p app/www
+          cp index.html config.js manifest.webmanifest sw.js icon-*.png app/www/
+          cd app
+          npm init -y
+          npm i @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "떡볶이 타이쿤" com.example.tteok --web-dir www
+          npx cap add android
+      - name: APK 빌드
+        working-directory: app/android
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tteok-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk

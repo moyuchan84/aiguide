@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리뷰 답글 도우미</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:620px;padding:24px 18px;font:18px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#2a1512;background:#fff6f0;word-break:keep-all}label{display:block;font-weight:700;margin-top:14px}input,textarea,select,button{font:inherit;width:100%;min-height:50px;padding:10px 12px;border-radius:12px;border:2px solid #2a1512;background:#fff;color:inherit}textarea{min-height:130px}button{margin-top:16px;background:#c9241a;color:#fff;border-color:#c9241a;font-weight:700}button:disabled{opacity:.5}#out{white-space:pre-wrap;background:#d3ebdc;border-radius:12px;padding:16px;margin-top:18px}</style>
+</head>
+<body>
+<h1>리뷰 답글 도우미</h1>
+<p>초안만 만듭니다. 손님 이름과 전화번호는 지우고 넣으세요. 고친 뒤 직접 올립니다.</p>
+<form id="f">
+  <label for="pw">가게 암호</label><input id="pw" type="password" required autocomplete="current-password">
+  <label for="review">손님 리뷰</label><textarea id="review" maxlength="500" required></textarea>
+  <label for="tone">말투</label><select id="tone"><option value="polite">정중하게</option><option value="cheerful">경쾌하게</option><option value="short">짧게</option></select>
+  <button id="go">답글 초안 세 개 만들기</button>
+</form>
+<p id="out" aria-live="polite" hidden></p>
+<script>
+const $ = (id) => document.getElementById(id);
+$('f').onsubmit = async (e) => {
+  e.preventDefault();
+  $('go').disabled = true; $('out').hidden = false; $('out').textContent = '쓰고 있습니다…';
+  try {
+    const r = await fetch('/api/reply', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-shop-password': encodeURIComponent($('pw').value) },
+      body: JSON.stringify({ review: $('review').value, tone: $('tone').value }),
+    });
+    const d = await r.json();
+    $('out').textContent = d.text || d.error;
+  } catch { $('out').textContent = '연결하지 못했습니다. 다시 눌러 주세요.'; }
+  $('go').disabled = false;
+};
+</script>
+</body>
+</html>
