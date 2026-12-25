@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 분식집</title>
+<meta name="claude:search" content="온 가족이 휴대폰으로 함께 AI를 배우는 한국어 실습 페이지. 타이머가 있는 2시간 코스(팀 짜기, 종이 놀이, 주문서 만들기, 상장)와 분식집 그림으로 프롬프트, 에이전트, Skills, MCP를 설명하는 자세한 안내가 이어져 있다. 빨강, 노랑, 초록의 분식집 그림. 가족 워크숍 진행 도구, AI 입문 가이드.">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1512,#fbeee8);--soft:light-dark(#6d4a43,#d3b3a9);--red:light-dark(#c9241a,#a51d15);--redtx:light-dark(#b81d14,#ff8d7c);--mint:light-dark(#d3ebdc,#1f3b30);--mintink:light-dark(#0f4430,#c3ecd5);--yel:#ffd23f;--line:light-dark(#e6d3cc,#4b332d);--card:light-dark(#fff6f0,#2a1c18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{font-size:17px;scroll-padding-top:84px}html.big{font-size:21px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,.dh{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.18;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3rem)}h2{font-size:clamp(1.7rem,4.4vw,2.3rem);margin-bottom:.5rem}h3{font-size:1.35rem;margin:0 0 .3rem}
+p{margin:0 0 .9rem;max-width:42em}ul,ol{margin:0 0 .9rem;padding-left:1.25em}li{margin:.3rem 0}a{color:var(--redtx)}
+[hidden]{display:none!important}
+.band{padding:clamp(26px,4.5vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}.grid{display:grid;gap:24px 34px}
+@media(min-width:900px){.two{grid-template-columns:1fr 1fr}.wide{grid-template-columns:7fr 5fr}.three{grid-template-columns:repeat(3,1fr)}}
+button,.btn{font:500 1rem/1.25 "Noto Sans KR",sans-serif;min-height:48px;padding:10px 18px;border-radius:26px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed=true],.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}#dt{outline:none}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,textarea{font:1rem/1.5 "Noto Sans KR",sans-serif;min-height:48px;width:100%;padding:9px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin:.3rem 0 .8rem}textarea{min-height:96px;resize:vertical}label{font-weight:700}
+input[type=checkbox]{width:26px;min-height:26px;height:26px;margin:0;accent-color:#c9241a}
+.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;padding:10px 0;font-weight:400;border-bottom:1px solid #2a151233}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#2a1512,#0f0908);color:#fbeee8;padding:16px;border-radius:12px;font:.94rem/1.65 "Noto Sans KR",sans-serif;margin:0 0 .8rem}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:6px max(3vw,10px)}
+.top button{border:0;padding:8px 11px;border-radius:12px}.top button[aria-current=page]{color:var(--redtx);font-weight:700}.top .dh{font-size:1.25rem;margin-right:auto;padding-left:6px}
+.home{background:var(--red);color:#fff}svg{display:block;width:100%;height:auto}.stage{border-radius:14px;overflow:hidden}
+svg text{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-size:27px}.hot{cursor:pointer}.halo{opacity:0;fill:none;stroke:#ffd23f;stroke-width:7}.hot:hover .halo,.hot:focus .halo{opacity:1}.hot:focus{outline:none}
+.doors{display:grid;gap:14px;margin-top:20px}@media(min-width:620px){.doors{grid-template-columns:1fr 1fr}}
+.door{display:block;text-align:left;border:0;border-radius:16px;padding:20px 22px;font:inherit;color:#2a1512;background:var(--yel);line-height:1.6}.door+.door{background:#fff}.door .dh{font-size:1.6rem;display:block;margin-bottom:4px}
+.yel{background:var(--yel);color:#2a1512}.yel a{color:inherit}.yel button.pri{background:#2a1512;color:#fff;border-color:#2a1512}.mint{background:var(--mint);color:var(--mintink)}
+.clock{font:400 clamp(3.2rem,15vw,6rem)/1 "Do Hyeon",sans-serif;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:5px;margin:14px 0}.track button{flex:1 1 0;min-height:46px;padding:4px 2px;border-radius:9px;font-size:.82rem;border-color:#2a1512;overflow:hidden}.track button[aria-current=step]{background:#c9241a;color:#fff;border-color:#c9241a}.track button.done{background:#2a151226}
+@media(max-width:620px){.track button span{display:none}}
+.say{border-left:0;background:var(--mint);color:var(--mintink);border-radius:14px;padding:16px 18px;margin:0 0 1.1rem;font-size:1.08rem}.say b{display:block;font:400 1.05rem/1.4 "Do Hyeon",sans-serif}
+.tool{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px;margin-bottom:20px}
+.chips button{background:var(--bg);color:var(--redtx);border-color:var(--red)}
+.team{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.team div{background:var(--yel);color:#2a1512;border-radius:12px;padding:12px 14px}.team b{display:block;font:400 1.15rem/1.4 "Do Hyeon",sans-serif}
+.pic{background:#fff;border-radius:12px;border:2px solid var(--ink);max-width:340px;margin-bottom:12px}
+.award{background:#fffaf0;color:#2a1512;border:10px solid #c9241a;outline:3px solid #ffd23f;outline-offset:-16px;border-radius:8px;padding:38px 26px;text-align:center;max-width:460px}.award p{margin:8px auto}.award .dh{font-size:2.1rem}
+.con{padding:30px 0;border-bottom:1px solid var(--line)}.con h3{font-size:1.7rem}.vs{display:grid;gap:10px;margin-bottom:.9rem}@media(min-width:620px){.vs{grid-template-columns:1fr 1fr}}.vs div{border-radius:12px;padding:12px 16px;background:var(--card)}.vs div+div{background:var(--mint);color:var(--mintink)}.vs b{display:block}
+.back{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--yel);color:#2a1512;padding:10px max(4vw,14px);display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:2px solid #2a1512}.back button{background:#2a1512;color:#fff;border-color:#2a1512}.back .dh{font-size:1.2rem}
+dialog{border:0;border-radius:18px 18px 0 0;padding:0;width:min(680px,100%);max-width:100%;max-height:86dvh;margin:auto auto 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1b1210b0}dialog .b{padding:24px 22px 20px;overflow:auto}dialog h3{font-size:1.7rem}
+@media(min-width:760px){dialog{margin:auto;border-radius:18px}}
+.road{columns:1}@media(min-width:760px){.road{columns:2;column-gap:40px}}.road div{break-inside:avoid;margin-bottom:18px}
+small{font-size:.86rem;color:var(--soft)}.yel small,.mint small{color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><span class="dh">AI 분식집</span><button data-go="home">처음</button><button data-go="party">2시간</button><button data-go="shop">자세히</button><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
+
+<main>
+<section id="home" class="view"><div class="band home"><div class="in grid two" style="align-items:center">
+<div><h1>온 가족이 여는 AI 분식집</h1><p style="margin-top:14px">AI에게 묻기만 하던 사람도 오늘은 주문하고, 맛보고, 고쳐서 나만의 작품을 만듭니다.</p>
+<div class="doors"><button class="door" data-go="party"><span class="dh">2시간 코스</span>가족이 모인 날 바로 시작합니다. 타이머와 놀이 도구가 들어 있습니다.</button><button class="door" data-go="shop"><span class="dh">자세히 배우기</span>주방의 물건 하나하나로 AI 용어를 천천히 익힙니다.</button></div>
+<p style="margin-top:18px">두 코스는 이어져 있습니다. 2시간 코스를 하다가 궁금한 말을 누르면 자세한 설명이 펼쳐집니다. 그림 속 물건을 눌러도 됩니다.</p></div>
+<div class="stage" id="k1"><svg viewBox="0 0 720 520" role="group" aria-label="분식집 주방 그림. 물건마다 AI 용어가 하나씩 연결되어 있다">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3dc"/><stop offset="1" stop-color="#fbdcae"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dfe5e6"/><stop offset="1" stop-color="#94a3a6"/></linearGradient><pattern id="speck" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#8fcbaa"/><circle cx="5" cy="5" r="1.7" fill="#e9fff3"/><circle cx="16" cy="12" r="1.4" fill="#4f9673"/></pattern></defs>
+<rect width="720" height="520" fill="url(#wall)"/>
+<g class="hot" data-k="harness"><path d="M0 0H720V46H0z" fill="#8f130c"/><g id="awn"></g><rect x="200" y="6" width="320" height="38" rx="6" fill="#ffd23f"/><text x="360" y="35" text-anchor="middle" fill="#2a1512">주방 전체 = 하네스</text><rect class="halo" x="4" y="4" width="712" height="80" rx="8"/></g>
+<path d="M0 100H720" stroke="#94a3a6" stroke-width="7"/>
+<g class="hot" data-k="prompt"><path d="M42 100h112v106l-14-9-14 9-14-9-14 9-14-9-14 9-14-9-14 9z" fill="#fff"/><path d="M42 100h24v106l-10-7-14 7z" fill="#e8dfd2"/><rect x="80" y="93" width="34" height="16" rx="4" fill="#5e6c6f"/><path d="M76 150h62M76 166h48" stroke="#c9b8a8" stroke-width="5"/><text x="107" y="140" text-anchor="middle" fill="#2a1512">주문서</text><rect class="halo" x="32" y="86" width="132" height="130" rx="8"/></g>
+<g class="hot" data-k="spec"><rect x="186" y="116" width="160" height="106" rx="6" fill="#7a4a2a"/><rect x="195" y="125" width="142" height="88" fill="#24483a"/><text x="266" y="158" text-anchor="middle" fill="#fff">메뉴 설계</text><path d="M214 176h104M214 194h70" stroke="#9fd4b8" stroke-width="5"/><rect class="halo" x="178" y="108" width="176" height="122" rx="8"/></g>
+<g class="hot" data-k="clock" transform="translate(20 0)"><circle cx="418" cy="164" r="46" fill="#c9241a"/><circle cx="418" cy="164" r="36" fill="#fff"/><path d="M418 164V139M418 164l17 11" stroke="#2a1512" stroke-width="6" stroke-linecap="round"/><text x="418" y="238" text-anchor="middle" fill="#2a1512">알람</text><circle class="halo" cx="418" cy="164" r="54"/></g>
+<g class="hot" data-k="skills"><rect x="500" y="204" width="196" height="12" fill="#7a4a2a"/><rect x="512" y="126" width="34" height="78" fill="#c9241a"/><rect x="548" y="136" width="30" height="68" fill="#3d8a66"/><rect x="580" y="122" width="38" height="82" fill="#ffd23f"/><path d="M622 204l24-74 28 9-22 65z" fill="#365f8c"/><path d="M512 126h7v78h-7zM548 136h6v68h-6zM580 122h8v82h-8z" fill="#fff" opacity=".35"/><text x="598" y="242" text-anchor="middle" fill="#2a1512">레시피북</text><rect class="halo" x="494" y="112" width="208" height="138" rx="8"/></g>
+<g class="hot" data-k="agent" transform="translate(62 80) scale(.8)"><path d="M262 400c0-74 30-104 98-104s98 30 98 104z" fill="#fff"/><path d="M262 400c0-74 30-104 62-103-22 24-26 60-26 103z" fill="#dcd8d3"/><path d="M322 304l38 26 38-26 6 96h-88z" fill="#c9241a"/><rect x="300" y="222" width="120" height="86" rx="28" fill="#ffe0c4"/><path d="M300 252c0-20 14-30 28-30-10 24-10 60 2 86-20 0-30-12-30-28z" fill="#efbf9b"/><circle cx="338" cy="264" r="7" fill="#2a1512"/><circle cx="384" cy="264" r="7" fill="#2a1512"/><path d="M346 283q15 13 30 0" fill="none" stroke="#2a1512" stroke-width="5" stroke-linecap="round"/><path d="M296 236h128l-8-28H304z" fill="#fff"/><path d="M304 208c-20-34 24-46 34-30 8-22 48-20 50 2 26-10 46 10 28 28z" fill="#fff"/><path d="M296 236h34l-3-28h-23z" fill="#dcd8d3"/><text x="360" y="376" text-anchor="middle" fill="#fff" style="font-size:31px">요리사</text><path class="halo" d="M256 404c-4-80 30-104 38-108-10-80 0-126 66-126s76 46 66 126c8 4 42 28 38 108z"/></g>
+<rect y="396" width="720" height="124" fill="#b9753f"/><rect y="396" width="720" height="16" fill="#e0a468"/><rect y="412" width="720" height="8" fill="#8a5227"/>
+<g class="hot" data-k="mcp"><rect x="20" y="258" width="150" height="140" fill="#7a4a2a"/><rect x="30" y="268" width="130" height="130" fill="#ffe9b8"/><path d="M30 336h130v62H30z" fill="#ffc765"/><rect x="60" y="318" width="70" height="62" fill="#c98f55"/><path d="M60 318h20v62H60z" fill="#a87140"/><path d="M90 318h10v62h-10z" fill="#ffd23f"/><text x="95" y="304" text-anchor="middle" fill="#2a1512">배달문</text><rect class="halo" x="12" y="250" width="166" height="150" rx="8"/></g>
+<g><path d="M186 352h84v44q-42 16-84 0z" fill="url(#steel)"/><ellipse cx="228" cy="352" rx="42" ry="12" fill="#c9241a"/><path d="M204 350l20 5M226 346l20 6M214 357l16-2" stroke="#fff3dc" stroke-width="7" stroke-linecap="round"/></g>
+<g class="hot" data-k="repo"><path d="M470 398l14-88h110l12 88z" fill="#2c5a45"/><path d="M470 398l14-88h16l-10 88z" fill="#1c3e2f"/><rect x="510" y="326" width="72" height="42" fill="#fff"/><text x="546" y="357" text-anchor="middle" fill="#2a1512">장부</text><rect class="halo" x="462" y="302" width="152" height="102" rx="8"/></g>
+<g class="hot" data-k="phone"><rect x="634" y="304" width="60" height="98" rx="10" fill="#2a1512"/><rect x="640" y="314" width="48" height="76" rx="3" fill="#bfe3f2"/><circle cx="664" cy="346" r="13" fill="#fff"/><path d="M660 338l12 8-12 8z" fill="#c9241a"/><text x="664" y="294" text-anchor="middle" fill="#2a1512">휴대폰</text><rect class="halo" x="626" y="266" width="76" height="142" rx="8"/></g>
+<g class="hot" data-k="pages"><ellipse cx="360" cy="478" rx="176" ry="31" fill="#6e3d1b"/><ellipse cx="360" cy="467" rx="176" ry="33" fill="url(#speck)"/><ellipse cx="360" cy="463" rx="140" ry="23" fill="#b9e2cb"/><text x="360" y="472" text-anchor="middle" fill="#0f4430">손님상에 내기</text><ellipse class="halo" cx="360" cy="469" rx="186" ry="42"/></g>
+</svg></div>
+</div></div></section>
+
+<section id="party" class="view" hidden>
+<div class="band yel"><div class="in">
+<div class="btns" id="mode" role="group" aria-label="코스 길이"></div>
+<div class="grid two" style="align-items:center">
+<div><h1 id="stt"></h1><p id="sts" style="margin:.4rem 0 0"></p></div>
+<div><div class="clock" id="clk" role="timer"></div><p id="cks" aria-live="polite" style="margin:.2rem 0 .7rem"></p>
+<div class="btns" style="margin:0"><button class="pri" id="play"></button><button id="nx">다음 순서</button><button id="rs">이 순서 다시</button></div></div>
+</div>
+<div class="track" id="trk" role="group" aria-label="진행 순서"></div>
+</div></div>
+<div class="band"><div class="in" id="body"></div></div>
+<div class="band yel" id="prep"><div class="in"><h2>전날 준비 확인</h2><div class="grid two"><div id="chks"></div><div>
+<h3>꼭 지킬 약속</h3><ul><li>Claude는 만 18세 이상만 계정을 만들고 쓸 수 있습니다. 아이의 말은 <strong>계정 주인인 어른이 옮겨 입력</strong>합니다.</li><li>계정 하나를 여럿이 나눠 쓰지 않습니다. 어른은 각자 자기 휴대폰을 씁니다.</li><li>실명, 연락처, 학교 이름은 넣지 않고 별명을 씁니다.</li><li>AI는 그럴듯하게 틀릴 수 있습니다. 가족 이야기는 가족이 확인합니다.</li></ul>
+<h3>당일 막히면</h3><ul><li><strong>사용 한도에 닿음:</strong> 다른 어른의 휴대폰으로 팀을 합칩니다.</li><li><strong>작품이 안 열림:</strong> “휴대폰에서 바로 되는 더 단순한 버전으로 만들어 줘.”</li><li><strong>인터넷이 느림:</strong> 종이 놀이를 한 판 더 합니다.</li></ul></div></div></div></div>
+</section>
+
+<section id="shop" class="view" hidden>
+<div class="band home"><div class="in grid two" style="align-items:center"><div><h1>주방을 한 바퀴 돌아 봅시다</h1><p style="margin-top:14px">AI가 일하는 모습을 분식집 하나로 설명합니다. 물건을 누르면 그 설명으로 내려갑니다. 순서대로 읽어도 되고, 궁금한 것만 봐도 됩니다.</p></div><div class="stage" id="k2"></div></div></div>
+<div class="band"><div class="in"><div class="btns chips" id="toc"></div><div class="btns"><button class="pri" data-go="compare">연결 전과 후 비교</button><button class="pri" data-go="lab">Skill 만들기 실습</button><button class="pri" data-go="mcplab">배달문 열기 실습</button></div><div id="cons"></div></div></div>
+<div class="band yel" id="compare"><div class="in"><h2>연결하기 전과 후, 무엇이 달라질까</h2><p>같은 부탁을 다섯 가지 방법으로 합니다. 버튼을 눌러 같은 자리가 어떻게 바뀌는지 보세요. <strong>부탁: “토요일 가족모임 안내문을 써 줘.”</strong></p>
+<div class="btns" id="cm" role="group" aria-label="연결 방식"></div>
+<div class="grid wide"><div class="tool" style="color:var(--ink)"><h3 id="cmt"></h3><p id="cms"></p><pre id="cmo"></pre><p style="margin:0"><small>차이를 보여 주려고 미리 쓴 예시이며 실제 AI 출력이 아닙니다.</small></p></div>
+<div aria-live="polite"><h3>좋아지는 것</h3><p id="cmg"></p><h3>대신 드는 것</h3><p id="cmc"></p><h3>없어도 되는 때</h3><p id="cmn"></p></div></div>
+<h3>무엇을 붙일지 고르는 질문</h3><ul><li><strong>매번 같은 방식을 설명하고 있나요?</strong> Skills</li><li><strong>바깥에 있는 내 자료를 자꾸 복사해 오나요?</strong> MCP(앱에서는 ‘커넥터’)</li><li><strong>사람이 없어도 프로그램이 AI를 불러야 하나요?</strong> API</li><li><strong>셋 다 아니라면?</strong> 주문만 잘해도 충분합니다.</li></ul></div></div>
+<div class="band" id="lab"><div class="in"><h2>실습: 우리 집 Skill 만들기</h2><p>Skill은 거창한 프로그램이 아니라 <strong>이름, 언제 꺼낼지, 만드는 순서</strong>를 적은 글 한 장입니다. 칸을 채우면 진짜 파일이 만들어집니다. 15분이면 됩니다.</p>
+<div class="btns" id="sx" role="group" aria-label="예시 고르기"></div>
+<div class="grid two"><div class="tool" id="sf"></div><div><pre id="so"></pre><div class="btns"><button class="pri" id="sz">Skill 파일(ZIP) 받기</button><button id="sc">글로 복사</button></div><p id="sm" aria-live="polite"></p></div></div>
+<div class="grid two" style="margin-top:10px"><div><h3>1. 없이 한 번 해 보기</h3><p>새 대화에서 아래 부탁만 보냅니다. 결과를 캡처해 둡니다.</p><pre id="st1"></pre>
+<h3>2. Skill을 넣고 해 보기</h3><p><strong>노트북:</strong> claude.ai의 설정에서 코드 실행과 파일 만들기를 켭니다. 왼쪽 메뉴의 Plugins에서 Add, Upload plugin을 차례로 눌러 받은 ZIP을 올립니다. 메뉴가 다르면 Customize의 Skills에서 + 버튼, Create skill, Upload a skill 순서입니다.</p><p><strong>휴대폰:</strong> 앱에서 올리는 방법은 공식 안내에서 찾지 못했습니다. ‘글로 복사’한 내용을 새 대화에 붙이고 그 아래에 부탁을 적으면 같은 효과를 체험할 수 있습니다. 이때는 그 대화에서만 기억합니다.</p></div>
+<div><h3>3. 나란히 놓고 채점하기</h3><p>두 결과에 1점씩 매겨 보세요.</p><div id="sg"></div><p id="sr" aria-live="polite" style="margin-top:12px"></p>
+<h3>4. 레시피 고치기</h3><p>빠진 것이 있으면 순서나 약속에 한 줄을 더하고 다시 해 봅니다. Skill이 아예 안 불렸다면 ‘언제 꺼내나’를 고치거나 “우리 집 Skill을 써서”라고 직접 말합니다.</p>
+<h3>조심할 것</h3><p>남이 만든 Skill은 올리기 전에 내용을 읽습니다. 비밀번호나 API 키는 적지 않습니다.</p></div></div></div></div>
+<div class="band mint" id="mcplab"><div class="in"><h2>실습: 배달문 하나 열어 보기</h2><div class="grid two"><ol><li><strong>먼저 없이:</strong> “이번 주말에 내가 비는 시간은 언제야?”라고 묻습니다. AI는 내 일정을 모릅니다.</li><li><strong>문 열기:</strong> claude.ai 대화창의 + 버튼에서 Connectors를 골라 캘린더를 연결합니다. 웹에서 연결해 두면 휴대폰 앱에서도 쓸 수 있습니다.</li><li><strong>같은 질문을 다시:</strong> 이제 실제 일정을 읽고 답합니다. 캘린더를 열어 맞는지 확인합니다.</li><li><strong>문 닫기:</strong> 다 쓴 연결은 그 대화에서 끕니다.</li></ol><div><h3>문을 열기 전 세 가지 질문</h3><ul><li>누가 만든 연결인가요? 모르는 곳이면 열지 않습니다.</li><li>읽기만 하나요, 바꾸거나 보낼 수도 있나요?</li><li>가족에게 보여도 되는 내용인가요? 화면을 함께 볼 때는 개인 일정이 드러납니다.</li></ul><p>무료 요금제에서 직접 주소를 넣는 맞춤 커넥터는 한 개까지입니다. API 연결 실습은 키와 요금이 필요해 다음 단원에서 엽니다.</p></div></div></div></div>
+<div class="band"><div class="in"><h2>다음에 열릴 단원</h2><p>더 깊은 실습은 준비하고 있습니다. 지금은 위 설명까지 볼 수 있습니다.</p><div class="road" id="road"></div></div></div>
+</section>
+</main>
+<div class="back" id="back" hidden><span><span class="dh" id="bkt"></span></span><button data-go="party">2시간 코스로 돌아가기</button></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="b"><div id="dc"></div><div class="btns" style="margin:0"><button class="pri" id="dx">닫고 계속하기</button><button id="dm">분식집에서 더 보기</button></div></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i),Q=(s,e=document)=>[...e.querySelectorAll(s)],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K='bunsik-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+S.f??={};S.c??={};S.mode??=120;S.i??=0;S.run??=false;
+const copy=async(t,o)=>{try{await navigator.clipboard.writeText(t);o.textContent='복사했습니다. Claude 앱의 새 대화에 붙여 넣으세요.'}catch{o.textContent='복사가 막혀 있습니다. 위 글을 길게 눌러 복사하세요.'}};
+
+// 개념: 두 코스가 함께 쓰는 설명. key, 이름, 한 줄, 설명, 전, 후, 해보기, 2시간 코스에서
+const CON=[
+['prompt','주문서','프롬프트','AI에게 하는 부탁입니다. 말하지 않은 것은 AI가 짐작합니다.','분식집에서 “맛있는 거 주세요”라고 하면 사장님은 짐작할 수밖에 없습니다. “순한맛 2인분, 어묵 빼고, 포장이요”라고 하면 원하는 것이 나옵니다. 좋은 주문에는 <strong>누가 볼지, 무엇을, 얼마나, 어떤 모양으로</strong>가 들어갑니다.','공룡 설명해 줘.','8살 동생이 읽을 거야. 공룡이 왜 사라졌는지 다섯 문장으로 쓰고, 마지막에 퀴즈 하나를 붙여 줘.','여행 계획을 부탁할 거야. 바로 답하지 말고, 좋은 계획을 위해 꼭 알아야 할 것을 세 가지만 물어봐 줘.','종이 놀이에서 들은 대로 그렸을 때 다르게 나온 이유가 바로 이것입니다.'],
+['fix','맛보고 고치기','피드백','첫 결과는 시작입니다. 어디를 어떻게 바꿀지 말하면 점점 좋아집니다.','요리사에게 “별로예요”라고만 하면 무엇을 고칠지 모릅니다. “국물이 짜니 물을 반 컵 넣어 주세요”라고 해야 합니다. <strong>어디가, 지금 어떤데, 어떻게</strong> 세 가지를 말합니다. 한 번에 하나씩 바꾸면 무엇이 좋아졌는지 알 수 있습니다.','더 예쁘게 해 줘.','첫 화면 글씨가 작아서 할머니가 못 읽어. 두 배로 키워 줘.','방금 만든 것에서 처음 보는 사람이 헷갈릴 만한 곳을 세 군데 찾아 줘. 고치지는 말고 이유만 말해 줘.','나만의 작품은 한 번 만들고 두 번만 고칩니다. 고칠 말을 고르는 것이 진짜 실력입니다.'],
+['spec','메뉴 설계','스펙','만들기 전에 완성 모습과 합격 기준을 적어 둔 종이입니다.','집을 지을 때 설계도부터 그리듯, 큰 작품은 먼저 적습니다. 꼭 필요한 것 세 가지, 이번에는 뺄 것, 그리고 “이러면 성공”을 씁니다. 개발자들은 이것을 <strong>스펙 기반 개발</strong>이라고 부릅니다.','게임 만들어 줘.','30초짜리 피하기 게임. 시작, 한 판, 다시 하기만 있으면 돼. 처음 보는 사람이 설명 없이 시작하면 성공이야.','만들고 싶은 게 있어. 한 번에 하나씩 질문해서 한 장짜리 설계도로 정리해 줘. 아직 만들지는 마.','간식 시간에 만들고 싶은 것을 한 문장으로 말하는 것이 가장 작은 설계도입니다.'],
+['agent','요리사','에이전트','대답만 하지 않고, 순서를 정해 도구를 쓰고 결과까지 만드는 AI입니다.','검색은 요리책을 찾아 줍니다. 채팅은 요리법을 말해 줍니다. <strong>에이전트는 실제로 요리해서 내옵니다.</strong> 필요한 파일을 읽고, 만들고, 잘못되면 다시 해 봅니다. 그래서 무엇을 맡기고 무엇을 확인할지 사람이 정해야 합니다.','퀴즈 만드는 방법 알려 줘.','휴대폰에서 눌러서 푸는 퀴즈를 만들어 줘.','이 일을 네가 끝까지 한다면 어떤 순서로 할지 먼저 말해 줘. 내가 확인해야 할 곳도 표시해 줘.','같은 퀴즈를 부탁해도 팀마다 다른 작품이 나옵니다. 요리사가 스스로 정한 부분이 다르기 때문입니다.'],
+['context','조리대','컨텍스트','AI가 지금 펼쳐 놓고 보고 있는 내용입니다. 넓지만 끝이 있습니다.','대화, 올린 사진, 읽은 파일이 모두 조리대에 올라갑니다. 너무 쌓이면 앞의 이야기를 줄여서 기억하고, 사용량도 빨리 줄어듭니다. <strong>주제가 바뀌면 새 대화</strong>를 여는 것이 가장 쉬운 정리법입니다.','한 대화에서 여행, 숙제, 게임을 모두 이야기하기','게임은 게임 대화에서, 여행은 새 대화에서 하기','지금까지 정한 것만 다섯 줄로 정리해 줘. 새 대화에 붙여 넣을 거야.','같은 목표를 끝내고 나만의 작품을 만들 때 새 대화를 여는 이유입니다.'],
+['model','요리사 고르기','모델과 에포트','일에 맞는 요리사와 불 세기를 고릅니다.','Claude에는 빠른 Haiku, 균형 잡힌 Sonnet, 복잡한 일에 강한 Opus 등이 있습니다. 무료로는 Sonnet과 Haiku를 씁니다. <strong>에포트</strong>는 얼마나 오래 생각할지 정하는 불 세기입니다. 세다고 늘 맛있지는 않고 시간과 사용량이 더 듭니다.','뭐든 가장 비싼 모델, 가장 센 불','기본으로 시작하고, 부족할 때만 한 단계 올리기','같은 부탁을 다른 모델에도 해 보고, 어떤 점이 달라졌는지 가족과 비교해 보세요.','오늘은 기본 설정 그대로 씁니다. 주문을 잘하는 것이 먼저입니다.'],
+['skills','레시피북','Skills','자주 하는 일을 순서대로 적어 두고, 필요할 때 꺼내 쓰게 하는 묶음입니다.','할머니 손맛을 레시피로 적어 두면 누가 만들어도 비슷한 맛이 납니다. “우리 집 편지는 늘 이런 말투로”를 한 번 적어 두면 매번 설명하지 않아도 됩니다.','매번 말투와 순서를 다시 설명하기','가족 신문 Skill 하나로 매달 같은 모양 만들기','방금 우리가 한 과정을 다음에도 쓸 수 있게 순서대로 적은 레시피로 만들어 줘.','오늘 가장 잘 통한 주문을 적어 두면 우리 가족의 첫 레시피가 됩니다.'],
+['mcp','배달문','MCP','메일, 캘린더, 파일 같은 바깥 서비스와 AI를 잇는 공통 규격입니다.','가게마다 배달 상자 크기가 다르면 문을 매번 새로 만들어야 합니다. MCP는 <strong>문 크기를 하나로 맞춘 약속</strong>입니다. 문을 열면 편해지지만, 무엇이 드나들지는 주인이 정해야 합니다.','일정을 베껴서 채팅에 붙이기','캘린더를 연결하고 이번 주 빈 시간을 물어보기','어떤 서비스를 연결하면 내 일이 줄어들지, 위험은 무엇인지 하나씩 알려 줘.','오늘은 배달문을 닫아 둡니다. 가족 이야기만으로도 충분히 만들 수 있습니다.'],
+['api','주문 창구','API','프로그램이 AI나 다른 서비스에 직접 주문하는 창구입니다.','우리는 채팅창에서 말로 주문합니다. 내가 만든 앱은 말 대신 <strong>정해진 양식</strong>으로 창구에 주문을 넣고 답을 받아 갑니다. API 키는 “우리 가게 주문입니다”를 증명하는 출입증이라, 남이 주우면 내 돈으로 주문할 수 있습니다.','손님 질문 100개를 채팅창에 하나씩 붙이기','내 앱이 질문을 창구로 보내고 답을 표에 채우기','내가 매번 채팅에 복사해 붙이는 일을 물어보고, API로 바꾸면 좋은 것과 그럴 필요가 없는 것을 나눠 줘.','오늘은 창구가 필요 없습니다. 사람이 직접 주문하는 일이라 채팅이 더 쉽습니다.'],
+['harness','주방 전체','하네스','AI가 안전하게 일하도록 도구, 규칙, 확인 절차를 갖춘 환경입니다.','솜씨 좋은 요리사도 칼과 냄비가 없으면 요리할 수 없습니다. 소화기와 위생 규칙도 필요합니다. 같은 AI라도 <strong>쓸 수 있는 도구와 지킬 규칙, 결과를 시험하는 방법</strong>을 갖추면 훨씬 잘합니다.','알아서 다 해 줘.','이 폴더만 쓰고, 지우기 전에는 물어보고, 끝나면 시험해 줘.','이 일을 맡길 때 네가 지켜야 할 규칙 다섯 가지를 제안해 줘.','오늘의 하네스는 약속입니다. 두 번만 고치기, 별명만 쓰기, 어른이 입력하기.'],
+['repo','장부','GitHub 저장소','작품과 바뀐 기록을 모두 보관하는 곳입니다.','장부가 있으면 어제의 맛으로 돌아갈 수 있습니다. <strong>브랜치</strong>는 본점을 건드리지 않는 시험 주방이고, <strong>머지</strong>는 합격한 메뉴를 본점에 올리는 일입니다. PC와 휴대폰이 같은 장부를 보면 어디서든 이어서 만들 수 있습니다.','게임_최종_진짜최종.html','한 저장소에서 바뀐 기록을 보며 되돌리기','GitHub 저장소, 브랜치, 머지를 우리 집에서 있을 법한 일로 비유해 줘.','노트북이 있으면 뽑힌 작품을 저장소에 올려 이어 갈 수 있습니다.'],
+['pages','손님상에 내기','GitHub Pages','완성한 페이지를 누구나 여는 인터넷 주소로 내놓습니다.','만든 것을 내 휴대폰에만 두면 시식회로 끝납니다. 주소를 만들면 멀리 있는 친척도 열어 봅니다. 대신 <strong>주소를 아는 사람은 누구나 볼 수 있으니</strong> 실명, 사진, 연락처를 빼고 내놓습니다.','사진으로 찍어 보내기','주소 하나를 보내 직접 눌러 보게 하기','이 작품을 공개하기 전에 빼야 할 개인정보가 있는지 찾아 줘.','휴대폰 앱에서는 공유 설정을 바꿀 수 없습니다. 노트북이나 휴대폰 브라우저의 claude.ai에서 해 봅니다.'],
+['clock','알람','스케줄러','정한 시간에 AI가 일을 시작하게 합니다.','새벽에 재료를 다듬어 두면 아침 장사가 편합니다. “매주 월요일 아침에 이번 주 할 일을 정리해 줘”처럼 맡깁니다. 메일 보내기나 결제처럼 되돌릴 수 없는 일은 <strong>초안까지만</strong> 시킵니다. Claude에서는 유료 요금제 기능입니다.','매주 같은 부탁을 직접 입력하기','월요일 아침 요약을 예약해 두고 확인만 하기','내가 매주 반복하는 일을 물어보고, 예약해도 안전한 것만 골라 줘.','오늘은 타이머가 알람 역할을 합니다.'],
+['phone','휴대폰','이어받기','PC에서 하던 일을 휴대폰에서, 휴대폰에서 하던 일을 PC에서 이어 갑니다.','가게 밖에서도 주방에 전화할 수 있습니다. Claude 앱의 채팅은 같은 계정이면 PC에서도 보입니다. 코드 작업은 <strong>서버에서 돌리면 PC를 꺼도 되고, 내 PC에서 돌리면 켜 두어야</strong> 합니다. 코드 작업은 유료 요금제가 필요합니다.','파일을 메일로 나에게 보내기','같은 계정으로 열어 이어서 하기','오늘 휴대폰에서 만든 것을 노트북에서 더 다듬으려면 무엇부터 하면 좋을지 알려 줘.','오늘 만든 작품은 집에 가서 노트북으로 이어서 고칠 수 있습니다.']];
+const by=k=>CON.find(c=>c[0]===k);
+const conHTML=(c,full)=>`<h3>${c[1]} = ${c[2]}</h3><p><strong>${c[3]}</strong></p><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div>`+(full?`<p><strong>직접 해 보기</strong></p><pre>${c[7]}</pre><div class="btns"><button data-cp="${c[0]}">복사</button><button data-go="party">2시간 코스에서 쓰기</button></div><p class="cpm" aria-live="polite"></p>`:'')+`<p><strong>2시간 코스에서는:</strong> ${c[8]}</p>`;
+$('cons').innerHTML=CON.map(c=>`<article class="con" id="c-${c[0]}">${conHTML(c,1)}</article>`).join('');
+$('toc').innerHTML=CON.map(c=>`<button data-go="c-${c[0]}">${c[1]}</button>`).join('');
+const open=k=>{$('dc').innerHTML=conHTML(by(k));$('dc').firstChild.id='dt';$('dm').dataset.k=k;$('dlg').showModal();$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0};
+$('dx').onclick=()=>$('dlg').close();$('dm').onclick=()=>{$('dlg').close();go('c-'+$('dm').dataset.k)};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('road').innerHTML=[['메뉴 개발','아이디어를 기획서로, 언어와 구조 고르기, 살아 있는 문서'],['가게 열기','GitHub 장부, 게임 만들기, 인터넷에 올리기, 휴대폰 앱으로'],['직원 늘리기','PC와 폰 이어받기, Cowork, 브라우저 맡기기, 예약, 개인 비서'],['본사 시스템','앱의 종류, 데이터 그릇, API 키, 점수판 DB, AI 서비스'],['홍보실','묘사를 키우는 대본, 짧은 영상, 목소리와 자막'],['야간 연구소','AI 팀 짜기, 밤새 새 메뉴 만들기']].map(r=>`<div><h3>${r[0]}</h3>${r[1]}</div>`).join('');
+
+// 주방 그림
+const kit=$('k1').querySelector('svg');Q('#awn',kit)[0].innerHTML=Array.from({length:12},(_,i)=>`<path d="M${i*60} 46h60v22a30 18 0 0 1-60 0z" fill="${i%2?'#fff':'#c9241a'}"/>`).join('');
+$('k2').innerHTML=kit.outerHTML.replace(/(id="|url\(#)(wall|steel|speck|awn)/g,'$1$2b');
+const hot=(box,fn)=>Q('.hot',box).forEach(g=>{const c=by(g.dataset.k);g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label',`${c[1]}, ${c[2]}`);g.onclick=()=>fn(c[0]);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(c[0])}}});
+hot($('k1'),open);hot($('k2'),k=>go('c-'+k));
+
+// 2시간 코스. 이름, 2시간판 분, 1시간판 분, 한 줄, 읽어 줄 말, 개념, 도구
+const ST=[
+['모이기',10,0,'휴대폰 한 대에 두세 명씩 팀을 짭니다.','오늘 우리는 AI 분식집을 엽니다. 어르신은 비법을 주고, 아이는 메뉴를 정하고, 어른은 주방장이 되어 입력합니다.',['agent','harness'],'team'],
+['종이 놀이',15,10,'한 사람은 말로만 설명하고, 나머지는 듣고 그립니다.','설명하는 사람은 물건 이름을 말할 수 없습니다. 모양만 말하세요. 다 그리면 동시에 보여 줍니다. 많이 다를수록 재미있습니다!',['prompt'],'cards'],
+['같은 목표',25,20,'모든 팀이 우리 가족 퀴즈를 만듭니다.','똑같은 목표로 만듭니다. 그런데 결과는 다를 거예요. 어디가 왜 다른지 찾아봅시다.',['prompt','agent','fix'],'quiz'],
+['간식',10,0,'만들고 싶은 것을 한 문장으로 말합니다.','돌아가면서 말해 봅시다. “나는 누구를 위해 무엇을 만들고 싶다.” 아직 휴대폰은 내려놓습니다.',['spec'],'wish'],
+['나만의 메뉴',35,20,'각자 자기 작품을 만듭니다. 한 번 만들고, 두 번 고칩니다.','이제 자기만의 메뉴를 만듭니다. 새 대화를 열고 주문서를 붙여 넣으세요. 고치는 기회는 두 번입니다. 신중하게!',['spec','fix','context'],'order'],
+['시식회',20,10,'만든 사람이 아니라 다른 가족이 써 봅니다.','만든 사람은 조용히 지켜봅니다. 써 본 사람은 좋았던 점 하나, 궁금한 점 하나를 말해 주세요.',['fix','pages'],'taste'],
+['남기기',5,0,'상을 주고, 가장 좋았던 주문을 적어 둡니다.','모두가 상을 받습니다. 오늘 가장 잘 통한 주문 한 줄도 남겨 둡시다. 우리 가족의 첫 레시피입니다.',['skills','phone','repo'],'award']];
+const dur=i=>ST[i][S.mode===60?2:1]*60,act=()=>ST.map((_,i)=>i).filter(i=>dur(i));
+if(S.left==null)S.left=dur(S.i)||dur(act()[0]);
+const left=()=>S.run?Math.round((S.end-Date.now())/1000):S.left,fm=t=>{const a=Math.abs(t);return(t<0?'+':'')+(a/60|0)+':'+String(a%60).padStart(2,'0')};
+const tick=()=>{const t=left();$('clk').textContent=fm(t);const m=t<0?'시간이 지났습니다. 이야기가 끝나면 다음으로 가세요.':!S.run?(S.used?'잠시 멈췄습니다.':'준비되면 시작을 누르세요.'):t<=60?'1분 안에 마무리합니다.':'진행하고 있습니다.';if($('cks').textContent!==m)$('cks').textContent=m;$('bkt').textContent=`${ST[S.i][0]} ${fm(t)}`;$('play').textContent=S.run?'잠시 멈춤':S.used?'계속하기':'시작'};
+const set=(i,run)=>{S.i=i;S.left=dur(i);S.run=run;S.end=Date.now()+S.left*1000;S.used=run;save();draw()};
+$('play').onclick=()=>{if(S.run){S.left=left();S.run=false}else{S.end=Date.now()+S.left*1000;S.run=true;S.used=true}save();tick();bar()};
+$('nx').onclick=()=>{const a=act(),n=a[a.indexOf(S.i)+1];if(n!=null)set(n,S.run)};$('rs').onclick=()=>set(S.i,S.run);
+$('mode').innerHTML='<button data-m="120">2시간</button><button data-m="60">1시간으로 줄이기</button>';Q('#mode button').forEach(b=>b.onclick=()=>{S.mode=+b.dataset.m;const a=act();set(a.includes(S.i)?S.i:a[0],false)});
+
+const F=(id,l,ph,area)=>`<label for="${id}">${l}</label>${area?`<textarea id="${id}" maxlength="500" placeholder="${ph}">${esc(S.f[id]||'')}</textarea>`:`<input id="${id}" maxlength="80" autocomplete="off" placeholder="${ph}" value="${esc(S.f[id]||'')}">`}`;
+const orderBox=(n)=>`<pre id="${n}"></pre><div class="btns"><button class="pri" id="${n}b">주문 복사</button></div><p id="${n}m" aria-live="polite"></p>`;
+const bindOrder=(n,fn)=>{const r=()=>{$(n).textContent=fn();$(n+'m').textContent=''};$(n+'b').onclick=()=>copy($(n).textContent,$(n+'m'));r();return r};
+const fixT=`<div class="tool"><h3>고치는 말 만들기</h3>${F('f1','어디가','첫 화면 글씨가')}${F('f2','지금 어떤데','작아서 할머니가 못 읽어')}${F('f3','어떻게','두 배로 키워')}${orderBox('fo')}</div>`;
+const bindFix=()=>{const v=(i,d)=>S.f[i]||d;return bindOrder('fo',()=>`${v('f1','첫 화면 글씨가')} ${v('f2','작아서 할머니가 못 읽어')}. ${v('f3','두 배로 키워')} 줘.\n다른 부분은 그대로 두고, 바꾼 곳만 한 줄로 알려 줘.`)};
+const PIC=[['눈사람과 우산','<circle cx="150" cy="205" r="62" fill="#e8f1f5" stroke="#2a1512" stroke-width="5"/><circle cx="150" cy="112" r="42" fill="#e8f1f5" stroke="#2a1512" stroke-width="5"/><circle cx="136" cy="106" r="5"/><circle cx="164" cy="106" r="5"/><path d="M150 114l30 8-30 6z" fill="#f08c2e"/><path d="M210 175L244 70" stroke="#2a1512" stroke-width="6"/><path d="M182 80c14-52 92-46 108 14-36-14-72-20-108-14z" fill="#c9241a" stroke="#2a1512" stroke-width="5"/>'],['모자 쓴 물고기','<path d="M70 160c40-70 130-70 170 0-40 70-130 70-170 0z" fill="#5fb0c9" stroke="#2a1512" stroke-width="5"/><path d="M236 160l48-40v80z" fill="#5fb0c9" stroke="#2a1512" stroke-width="5"/><circle cx="112" cy="150" r="8"/><path d="M90 168q14 14 30 4" fill="none" stroke="#2a1512" stroke-width="5"/><path d="M100 104h84v-12h-16V48h-52v44h-16z" fill="#2a1512"/><path d="M116 78h52v12h-52z" fill="#ffd23f"/>'],['풍선 든 로봇','<rect x="70" y="140" width="110" height="100" rx="8" fill="#b8c4c8" stroke="#2a1512" stroke-width="5"/><rect x="85" y="70" width="80" height="60" rx="8" fill="#dfe5e6" stroke="#2a1512" stroke-width="5"/><circle cx="110" cy="100" r="8" fill="#c9241a"/><circle cx="140" cy="100" r="8" fill="#c9241a"/><path d="M125 70V46M95 240v30M155 240v30M180 165l46-30" stroke="#2a1512" stroke-width="6"/><path d="M226 135V96" stroke="#2a1512" stroke-width="3"/><ellipse cx="226" cy="62" rx="28" ry="34" fill="#ffd23f" stroke="#2a1512" stroke-width="5"/>'],['초가 세 개인 케이크','<rect x="60" y="170" width="190" height="80" rx="8" fill="#f7c7bd" stroke="#2a1512" stroke-width="5"/><rect x="95" y="110" width="120" height="60" rx="8" fill="#fff1dc" stroke="#2a1512" stroke-width="5"/><path d="M60 190q16 22 32 0t32 0 32 0 32 0 32 0 30 0" fill="none" stroke="#c9241a" stroke-width="7"/><path d="M120 110V76M155 110V76M190 110V76" stroke="#3d8a66" stroke-width="9"/><path d="M120 50q12 14 0 24-12-10 0-24zM155 50q12 14 0 24-12-10 0-24zM190 50q12 14 0 24-12-10 0-24z" fill="#ffb02e"/>'],['달 위의 집','<path d="M20 290c30-110 250-110 280 0z" fill="#ffd23f" stroke="#2a1512" stroke-width="5"/><circle cx="90" cy="262" r="12" fill="#e5b422"/><circle cx="222" cy="256" r="16" fill="#e5b422"/><rect x="110" y="140" width="90" height="72" fill="#fff1dc" stroke="#2a1512" stroke-width="5"/><path d="M96 142l59-60 59 60z" fill="#c9241a" stroke="#2a1512" stroke-width="5"/><rect x="143" y="168" width="26" height="44" fill="#7a4a2a"/><path d="M260 60l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1zM50 90l4 11 12 1-10 7 3 12-9-7-10 7 4-12-10-7 12-1z" fill="#ffd23f" stroke="#2a1512" stroke-width="3"/>']];
+const WHO={e:['어르신','70대인 내가 만드는 작품이야. 글씨는 아주 크게, 버튼은 적게 해 줘.','어릴 적 겨울에 먹던 군고구마'],g:['어른','어른인 내가 만드는 작품이야.','내년에 가족과 가고 싶은 바다'],t:['10대','10대 아이가 낸 아이디어를 어른인 내가 대신 입력하고 있어. 유치하지 않게 해 줘.','고양이와 우주, 빠른 음악 느낌'],k:['어린이','8살 아이가 낸 아이디어를 어른인 내가 대신 입력하고 있어. 쉬운 말과 큰 그림으로 해 줘.','방귀 뀌는 공룡']};
+const WHAT={card:['비법 카드','비법이나 레시피를 한 단계씩 넘겨 보는 카드를','내가 말한 표현을 그대로 살리고, 빠진 단계가 있으면 지어내지 말고 물어봐 줘.'],book:['이야기책','화면을 눌러 넘기는 여섯 장짜리 이야기책을','장마다 한두 문장과 간단한 그림을 넣고 마지막에 반전 하나를 줘.'],game:['미니 게임','휴대폰에서 손가락 하나로 하는 30초 게임을','시작, 한 판, 다시 하기만 넣고 점수는 화면에만 보여 줘.'],quiz:['퀴즈','보기를 눌러 맞히는 다섯 문제 퀴즈를','내가 알려 준 사실로만 문제를 내고 틀려도 웃긴 한마디를 해 줘.'],wish:['소원 뽑기','버튼을 누르면 한 장씩 나오는 새해 소원 뽑기를','카드 열 장을 만들고 모두 실제로 할 수 있는 작은 약속으로 해 줘.']};
+const names=t=>(t||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const people=()=>[...names(S.f.own),...names(S.f.oth)];
+const awardT=()=>`<div class="tool"><h3>상장 만들기</h3>${F('an','받는 사람 별명','할머니')}<div class="btns" id="aw" role="group" aria-label="상 이름"></div><div class="award" id="ac"></div><p style="margin-top:12px"><small>화면을 캡처해 가족 대화방에 보내세요.</small></p></div>`;
+const AW=[['주문왕상','원하는 것을 또렷하게 말해 AI를 놀라게 했습니다.'],['엉뚱상','아무도 생각 못 한 아이디어로 모두를 웃겼습니다.'],['뭉클상','가족의 이야기를 작품에 담아 마음을 움직였습니다.'],['한 판 더 상','다시 하고 싶은 작품을 만들었습니다.'],['매의 눈상','고칠 곳을 정확히 찾아 작품을 살렸습니다.'],['비법 전수상','AI도 모르는 귀한 비법을 나누어 주었습니다.']];
+const bindAward=()=>{const r=()=>{const a=AW[S.aw||0];$('ac').innerHTML=`<p class="dh">${a[0]}</p><p style="font-size:1.3rem"><strong>${esc(S.f.an||'할머니')}</strong></p><p>${a[1]}</p><p>AI 분식집 가족 일동</p>`;Q('#aw button').forEach((b,i)=>b.setAttribute('aria-pressed',i===(S.aw||0)))};$('aw').innerHTML=AW.map(a=>`<button>${a[0]}</button>`).join('');Q('#aw button').forEach((b,i)=>b.onclick=()=>{S.aw=i;save();r()});r();return r};
+const TOOL={
+team:[()=>`<div class="tool"><h3>팀 짜기</h3>${F('own','자기 계정으로 입력할 어른 (쉼표로 구분)','아빠, 이모')}${F('oth','함께할 가족','할머니, 할아버지, 하늘, 바다')}<div class="btns"><button class="pri" id="tb">팀 짜기</button></div><div class="team" id="tm" aria-live="polite"></div><p style="margin-top:12px"><small>별명은 이 휴대폰에만 저장됩니다.</small></p></div>`,()=>{const show=()=>{$('tm').innerHTML=(S.teams||[]).map((t,i)=>`<div><b>${'가나다라마바사아'[i]||i+1}팀</b>${t.map(esc).join('<br>')}</div>`).join('')};$('tb').onclick=()=>{const o=shuf(names(S.f.own)),h=shuf(names(S.f.oth));if(!o.length){$('tm').textContent='계정이 있는 어른을 한 명 이상 적어 주세요.';return}const n=Math.min(o.length,Math.max(1,Math.round((o.length+h.length)/2.5)),8),T=Array.from({length:n},()=>[]);o.forEach((x,i)=>T[i%n].push(x));h.forEach(x=>T.reduce((a,b)=>b.length<a.length?b:a).push(x));S.teams=T;save();show()};show()}],
+cards:[()=>`<div class="tool"><h3>그림 카드</h3><p>설명하는 사람만 봅니다. 휴대폰을 가족에게 보이지 않게 드세요.</p><div class="btns"><button class="pri" id="ps">그림 보기</button><button id="pn">다른 그림</button></div><div id="pv"></div></div><div class="tool"><h3>두 번째 판은 이렇게</h3><p>이번에는 네 가지를 꼭 넣어 말합니다. 첫 판보다 얼마나 비슷해졌나요?</p><ul><li><strong>모양:</strong> 동그라미, 네모, 세모</li><li><strong>크기:</strong> 손바닥만 하게, 그 절반</li><li><strong>자리:</strong> 가운데 아래, 바로 위</li><li><strong>개수:</strong> 두 개, 나란히</li></ul><p>AI도 똑같습니다. 말해 준 만큼 비슷해지고, 말 안 한 것은 짐작합니다.</p></div>`,()=>{let o=false;S.p??=0;const r=()=>{$('ps').textContent=o?'그림 숨기기':'그림 보기';$('pv').innerHTML=o?`<svg class="pic" viewBox="0 0 320 300" role="img" aria-label="${PIC[S.p][0]}">${PIC[S.p][1]}</svg><p>${PIC[S.p][0]}. 이 이름은 말하면 안 됩니다.</p>`:''};$('ps').onclick=()=>{o=!o;r()};$('pn').onclick=()=>{S.p=(S.p+1)%PIC.length;o=false;save();r()};r()}],
+quiz:[()=>`<div class="tool"><h3>우리 가족 퀴즈 주문서</h3>${F('ev','올해 있었던 일 다섯 가지 (한 줄에 하나, 별명으로)','할머니가 제주도에서 말을 탔다',1)}${orderBox('qo')}</div><div class="tool"><h3>팀끼리 비교하기</h3><ul><li>질문의 말투가 왜 다를까요?</li><li>우리가 말하지 않았는데 AI가 정한 것은 무엇인가요?</li><li>사실과 다른 문제가 있나요?</li></ul></div>${fixT}`,()=>{const a=bindOrder('qo',()=>{const e=(S.f.ev||'').split('\n').map(x=>x.trim()).filter(Boolean);return`우리 가족이 함께 풀 퀴즈를 휴대폰에서 눌러서 하는 작품으로 만들어 줘.\n- 문제 5개, 보기 3개씩, 글씨는 아주 크게\n- 70대와 8살이 같이 웃을 수 있게\n- 답을 고르면 재미있는 한마디가 나오게\n- 아래 이야기로만 문제를 내 줘:\n${e.length?e.map(x=>'  · '+x).join('\n'):'  · (위 칸에 올해 있었던 일을 적어 주세요)'}\n만든 다음, 사실과 다를 수 있는 문제가 있으면 우리에게 확인해 줘.`}),b=bindFix();return()=>{a();b()}}],
+wish:[()=>`<div class="tool"><h3>한 문장 이어 말하기</h3>${F('w1','나는 누구를 위해','멀리 있는 삼촌을 위해')}${F('w2','무엇을 만들고 싶다','같이 할 수 있는 게임을')}<p class="dh" style="font-size:1.6rem" id="wo"></p><p>생각이 안 나면 물어보세요. 어르신께는 “우리가 모르는 옛날 겨울 이야기 있어요?”, 아이에게는 “세상에 없는 동물을 만든다면?”</p></div>`,()=>{const r=()=>{$('wo').textContent=`나는 ${S.f.w1||'멀리 있는 삼촌을 위해'} ${S.f.w2||'같이 할 수 있는 게임을'} 만들고 싶다.`};r();return r}],
+order:[()=>`<div class="tool"><h3>나만의 메뉴 주문서</h3><p><strong>누구의 작품인가요?</strong></p><div class="btns" id="who" role="group" aria-label="만드는 사람"></div><p><strong>무엇을 만들까요?</strong></p><div class="btns" id="what" role="group" aria-label="작품 종류"></div>${F('lv','좋아하는 것이나 꼭 넣을 이야기','')}${F('gf','누구에게 보여 줄까요?','우리 가족')}${orderBox('oo')}<div class="btns"><button id="clr">다음 사람 차례: 칸 비우기</button></div></div>${fixT}`,()=>{S.who??='e';S.what??='card';const gen=()=>{const w=WHO[S.who],t=WHAT[S.what];$('lv').placeholder='예: '+w[2];return`${t[1]} 만들어 줘.\n${w[1]}\n\n- 꼭 넣을 것: ${S.f.lv||w[2]}\n- 보여 줄 사람: ${S.f.gf||'우리 가족'}\n- ${t[2]}\n- 휴대폰 세로 화면에서 바로 눌러 볼 수 있는 작품으로.\n- 실명이나 연락처는 쓰지 말고 별명만 써 줘.\n\n만들기 전에 결과를 크게 바꿀 질문을 두 개만 해 줘.`};const a=bindOrder('oo',gen),b=bindFix();for(const [id,O,key] of [['who',WHO,'who'],['what',WHAT,'what']]){$(id).innerHTML=Object.entries(O).map(([k,v])=>`<button data-k="${k}" aria-pressed="${S[key]===k}">${v[0]}</button>`).join('');Q('button',$(id)).forEach(x=>x.onclick=()=>{S[key]=x.dataset.k;save();Q('button',$(id)).forEach(y=>y.setAttribute('aria-pressed',y===x));a()})}
+$('clr').onclick=()=>{for(const k of ['lv','gf','f1','f2','f3']){S.f[k]='';$(k).value=''}save();a();b()};return()=>{a();b()}}],
+taste:[()=>`<div class="tool"><h3>발표 순서 뽑기</h3><div class="btns"><button class="pri" id="od">순서 뽑기</button></div><ol id="ol" aria-live="polite"></ol></div><div class="tool"><h3>써 본 사람이 할 말</h3><ul><li><strong>좋았던 점 하나:</strong> “ㅇㅇ이 특히 좋았어.”</li><li><strong>궁금한 점 하나:</strong> “ㅇㅇ은 왜 이렇게 했어?”</li><li><strong>한 번 더 고친다면:</strong> 어디를 어떻게 바꿀까요?</li></ul><p>만든 사람은 마지막에 <strong>AI에게 한 말 중 가장 잘 통한 한마디</strong>를 소개합니다.</p></div>${S.mode===60?awardT():''}`,()=>{const s=()=>{$('ol').innerHTML=(S.ord||[]).map(x=>`<li>${esc(x)}</li>`).join('')};$('od').onclick=()=>{const p=people();if(!p.length){$('ol').innerHTML='<li>모이기 순서의 팀 짜기에 별명을 먼저 적어 주세요.</li>';return}S.ord=shuf(p);save();s()};s();if($('ac'))return bindAward()}],
+award:[()=>`${awardT()}<div class="tool"><h3>우리 가족 첫 레시피</h3>${F('best','오늘 가장 잘 통한 주문','만들기 전에 질문 두 개만 해 줘',1)}<p><small>적은 글은 이 휴대폰에만 남습니다. 가족 대화방에도 보내 두세요.</small></p><div class="btns"><button data-go="lab">이걸로 우리 집 Skill 만들기</button></div></div><div class="tool"><h3>노트북이 있다면</h3><p>뽑힌 작품 하나를 골라 이어서 다듬어 보세요. 공유 설정은 휴대폰 앱이 아니라 웹이나 데스크톱 앱에서 바꿉니다. 공개하기 전에 실명과 사진이 없는지 다시 봅니다.</p></div>`,()=>bindAward()]};
+let refresh=null;
+const draw=()=>{const s=ST[S.i],a=act();$('stt').textContent=s[0];$('sts').textContent=s[3];
+$('trk').innerHTML=a.map((i,n)=>`<button data-i="${i}" ${i===S.i?'aria-current="step"':''} class="${a.indexOf(S.i)>n?'done':''}" aria-label="${n+1}. ${ST[i][0]} ${dur(i)/60}분">${n+1}<span>&nbsp;${ST[i][0]}</span></button>`).join('');Q('#trk button').forEach(b=>b.onclick=()=>set(+b.dataset.i,S.run));
+$('nx').disabled=a.at(-1)===S.i;Q('#mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mode));
+$('body').innerHTML=`<div class="grid wide"><div>${TOOL[s[6]][0]()}</div><div><div class="say"><b>진행자가 읽어 주세요</b>${s[4]}</div><h3>더 알고 싶은 말</h3><p>누르면 분식집 설명이 펼쳐집니다. 타이머는 계속 흐릅니다.</p><div class="btns chips">${s[5].map(k=>`<button data-op="${k}">${by(k)[1]} · ${by(k)[2]}</button>`).join('')}</div></div></div>`;
+refresh=TOOL[s[6]][1]()||null;$('prep').hidden=!!S.used&&S.i!==act()[0];tick();bar()};
+$('body').addEventListener('input',e=>{if(e.target.id){S.f[e.target.id]=e.target.value;save();refresh&&refresh()}});
+const CH=['어른마다 앱을 새 버전으로 올리고 자기 계정으로 로그인했다','설정의 기능 항목에서 코드 실행과 파일 만들기가 켜져 있다','휴대폰마다 퀴즈를 하나씩 만들고 눌러 봤다','받아쓰기를 시험하고 마이크를 허용했다','종이와 펜을 사람 수만큼 준비했다','충전기와 와이파이를 확인했다','노트북을 쓴다면 TV 연결과 링크 공유를 시험했다'];
+$('chks').innerHTML=CH.map((c,i)=>`<label class="chk"><input type="checkbox" id="k-${i}" ${S.c[i]?'checked':''}><span>${c}</span></label>`).join('');Q('#chks input').forEach((x,i)=>x.onchange=()=>{S.c[i]=x.checked;save()});
+
+// 연결 전과 후
+const CMP=[['주문만','아는 것만으로 씁니다','토요일 말고는 아무것도 모릅니다.','토요일 가족모임에 초대합니다.\n시간: [시간을 적어 주세요]\n장소: [장소를 적어 주세요]\n많은 참석 부탁드립니다.','바로 됩니다. 준비할 것이 없습니다.','빈칸을 내가 채우고, 우리 집 말투로 매번 고쳐야 합니다.','한 번뿐인 부탁, 가벼운 질문'],
+['+ Skills','우리 집 방식으로 씁니다','말투, 순서, 꼭 넣을 것을 레시피에서 꺼냅니다. 실제 시간과 장소는 여전히 모릅니다.','우리 강아지들 모여라!\n언제: [시간]  어디: [장소]\n가져올 것: 편한 옷, 빈 배\n할머니 한마디: “늦으면 전 없다.”','매번 같은 모양과 말투로 나옵니다. 긴 설명을 반복하지 않습니다.','레시피를 한 번 써야 하고, 방식이 바뀌면 고쳐야 합니다.','다시 하지 않을 일, 매번 다르게 하고 싶은 일'],
+['+ MCP','진짜 정보를 가져옵니다','연결한 캘린더에서 토요일 일정을 읽습니다. 말투는 평범합니다.','토요일 가족모임에 초대합니다.\n시간: 오후 5시\n장소: 할머니 댁\n많은 참석 부탁드립니다.','복사해 붙이지 않아도 최신 정보가 들어갑니다. 허락하면 일정 추가도 합니다.','로그인과 권한이 필요하고, 읽힌 내용이 AI에 전달됩니다.','공개된 정보나 내가 한 줄로 말해 줄 수 있는 내용'],
+['+ API','프로그램이 알아서 주문합니다','내가 만든 안내문 앱의 버튼이 AI를 부릅니다.','[안내문 만들기] 버튼을 누름\n→ 앱이 AI에 양식을 보냄\n→ 답을 받아 가족 페이지에 표시\n→ 다음 모임에도 버튼 한 번','채팅창을 열지 않아도 되고, 여러 사람이 쓰거나 한꺼번에 처리할 수 있습니다.','앱을 만들어야 하고, 쓴 만큼 요금이 나오며, 키를 안전하게 숨겨야 합니다.','나 혼자 가끔 하는 일'],
+['모두 함께','정보, 방식, 자동이 만납니다','앱이 부르고(API), 일정을 읽고(MCP), 우리 집 방식으로 씁니다(Skills).','우리 강아지들 모여라!\n언제: 토요일 오후 5시  어디: 할머니 댁\n가져올 것: 편한 옷, 빈 배\n할머니 한마디: “늦으면 전 없다.”\n→ 보내기 전에 주인 확인 기다리는 중','반복되는 일을 거의 맡길 수 있습니다.','문제가 생겼을 때 살펴볼 곳도 세 배입니다. 보내기 전 확인은 사람이 합니다.','하나만 붙여도 충분할 때. 필요한 것부터 하나씩 더합니다.']];
+const cmp=i=>{const c=CMP[i];$('cmt').textContent=c[1];$('cms').textContent=c[2];$('cmo').textContent=c[3];$('cmg').textContent=c[4];$('cmc').textContent=c[5];$('cmn').textContent=c[6];Q('#cm button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+$('cm').innerHTML=CMP.map(c=>`<button>${c[0]}</button>`).join('');Q('#cm button').forEach((b,i)=>b.onclick=()=>cmp(i));cmp(0);
+
+// Skill 만들기
+const SK={invite:['가족 안내문','family-invite','가족모임이나 제사, 생일 안내문을 써 달라고 할 때','언제와 어디를 첫 두 줄에 쓴다\n가져올 것을 쓴다\n할머니 말투의 농담 한마디로 끝낸다','다섯 줄을 넘기지 않는다\n모르는 시간과 장소는 지어내지 말고 물어본다','토요일 가족모임 안내문을 써 줘.'],
+recipe:['손맛 레시피','grandma-recipe','요리법이나 손맛 레시피를 정리해 달라고 할 때','재료를 먼저 모아 쓴다\n한 단계에 한 동작만 쓴다\n할머니가 하신 말을 따옴표로 남긴다','“적당히” 같은 말은 어느 정도인지 물어본다\n빠진 단계를 지어내지 않는다','할머니 김치전 레시피를 정리해 줘.'],
+quiz:['가족 퀴즈','family-quiz','가족이 함께 풀 퀴즈를 만들어 달라고 할 때','가족이 알려 준 이야기로 다섯 문제를 낸다\n보기는 세 개씩 준다\n틀려도 웃을 수 있는 한마디를 붙인다','실명 대신 별명을 쓴다\n확인되지 않은 이야기는 문제로 내지 않는다','올해 여행 이야기로 가족 퀴즈를 만들어 줘.']};
+S.sk??={};if(!S.sk.t)S.sk={x:'invite',t:SK.invite.slice()};
+const SL=['Skill 이름 (우리끼리 부를 이름)','파일 이름 (영어 소문자, 숫자, -)','언제 꺼내나','만드는 순서 (한 줄에 하나)','꼭 지킬 약속 (한 줄에 하나)','시험할 부탁'];
+const lines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean),slug=()=>(S.sk.t[1].toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,64).replace(/-$/,''))||'family-skill';
+const md=()=>{const t=S.sk.t,d=`${t[0]}. ${t[2]} 사용한다.`.replace(/\s+/g,' ');return`---\nname: ${slug()}\ndescription: ${JSON.stringify(d)}\n---\n\n# ${t[0].replace(/\s+/g,' ')}\n\n## 만드는 순서\n${lines(t[3]).map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\n## 꼭 지킬 약속\n${lines(t[4]).map(x=>'- '+x).join('\n')}\n`};
+const skr=()=>{$('so').textContent=md();$('st1').textContent=S.sk.t[5];$('sm').textContent=''};
+const skf=()=>{$('sf').innerHTML=SL.map((l,i)=>`<label for="s${i}">${l}</label>`+(i===3||i===4?`<textarea id="s${i}" maxlength="600">${esc(S.sk.t[i])}</textarea>`:`<input id="s${i}" maxlength="${i===2?300:80}" autocomplete="off" value="${esc(S.sk.t[i])}">`)).join('');Q('#sx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.sk.x));skr()};
+$('sx').innerHTML=Object.entries(SK).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('')+'<button data-k="new">빈칸부터</button>';
+Q('#sx button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.sk={x:k,t:k==='new'?['우리 집 레시피','my-skill','','','','']:SK[k].slice()};save();skf()});
+$('sf').oninput=e=>{S.sk.t[+e.target.id.slice(1)]=e.target.value;save();skr()};skf();
+$('sc').onclick=()=>copy(`아래는 우리 집 레시피야. 이 대화에서는 이 방식대로 해 줘.\n\n${md()}`,$('sm'));
+const crc=b=>{let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return~c>>>0};
+const zip=(name,text)=>{const E=new TextEncoder,n=E.encode(name),d=E.encode(text),c=crc(d),L=(sig,mid,tail)=>{const v=new DataView(new ArrayBuffer(sig===0x04034b50?30:46));let o=0;const w=(z,x)=>{z===4?v.setUint32(o,x,true):v.setUint16(o,x,true);o+=z};w(4,sig);mid&&w(2,20);w(2,20);w(2,0x800);w(2,0);w(2,0);w(2,33);w(4,c);w(4,d.length);w(4,d.length);w(2,n.length);w(2,0);if(tail){w(2,0);w(2,0);w(2,0);w(4,0);w(4,0)}return new Uint8Array(v.buffer)};
+const a=L(0x04034b50),b=L(0x02014b50,1,1),e=new DataView(new ArrayBuffer(22)),off=a.length+n.length+d.length;e.setUint32(0,0x06054b50,true);e.setUint16(8,1,true);e.setUint16(10,1,true);e.setUint32(12,b.length+n.length,true);e.setUint32(16,off,true);return new Blob([a,n,d,b,n,e.buffer],{type:'application/zip'})};
+$('sz').onclick=()=>{const t=S.sk.t;if(!t[2].trim()||!lines(t[3]).length){$('sm').textContent='‘언제 꺼내나’와 ‘만드는 순서’를 먼저 채워 주세요.';return}const s=slug(),a=document.createElement('a');a.href=URL.createObjectURL(zip(`${s}/SKILL.md`,md()));a.download=s+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);$('sm').textContent=`${s}.zip을 만들었습니다. 받아지지 않으면 ‘글로 복사’를 쓰세요.`};
+const GR=['정한 순서대로 나왔다','약속을 모두 지켰다','모르는 것을 지어내지 않았다','고치지 않고 바로 쓸 수 있다'];S.g??={};
+$('sg').innerHTML=`<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">확인할 것</th><th>없이</th><th>Skill</th></tr></thead><tbody>${GR.map((g,i)=>`<tr><td style="padding:6px 0">${g}</td>${[0,1].map(j=>`<td style="text-align:center"><input type="checkbox" data-g="${j}${i}" aria-label="${g}, ${j?'Skill 사용':'Skill 없이'}" ${S.g[`${j}${i}`]?'checked':''}></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const gr=()=>{const n=j=>GR.filter((_,i)=>S.g[`${j}${i}`]).length,a=n(0),b=n(1);$('sr').innerHTML=a+b?`없이 <strong>${a}점</strong>, Skill 사용 <strong>${b}점</strong>. ${b>a?'레시피가 일을 했습니다.':b===a?'차이가 없네요. 약속을 더 구체적으로 적어 보세요.':'레시피가 방해했습니다. 줄이거나 고쳐 보세요.'}`:'채점하면 결과가 나옵니다.'};
+$('sg').onchange=e=>{S.g[e.target.dataset.g]=e.target.checked;save();gr()};gr();
+
+// 화면 이동
+let view='home';const bar=()=>{$('back').hidden=!(view!=='party'&&S.used);document.body.style.paddingBottom=$('back').hidden?'':'84px'};
+const render=()=>{const h=location.hash.slice(1),c=(h.startsWith('c-')&&by(h.slice(2)))||['compare','lab','mcplab'].includes(h);view=c||h==='shop'?'shop':h==='party'?'party':'home';Q('.view').forEach(v=>v.hidden=v.id!==view);Q('.top [data-go]').forEach(b=>b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));bar();c?$(h).scrollIntoView():scrollTo(0,0)};
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),o=e.target.closest('[data-op]'),c=e.target.closest('[data-cp]');if(g)go(g.dataset.go);if(o)open(o.dataset.op);if(c)copy(by(c.dataset.cp)[7],c.closest('.con').querySelector('.cpm'))});
+const big=()=>{document.documentElement.classList.toggle('big',!!S.big);$('bigb').setAttribute('aria-pressed',!!S.big)};$('bigb').onclick=()=>{S.big=!S.big;save();big()};
+big();draw();render();setInterval(tick,500);
+}</script>
+</body></html>

@@ -1,5 +1,8 @@
 # aiguide
 
-채팅만 쓰던 40대 어른과 10대가 함께 실습하는 인터랙티브 AI 활용 가이드.
+온 가족이 휴대폰으로 함께 실습하는 인터랙티브 AI 가이드 ‘AI 분식집’.
 
-- 기획서: [docs/plan.html](docs/plan.html) (파일을 내려받아 브라우저로 여세요)
+- [index.html](index.html): 첫 버전. 2시간 가족 코스와 자세한 설명, Skill 만들기 실습
+- [docs/plan.html](docs/plan.html): 전체 기획서
+
+파일을 내려받아 브라우저로 열면 됩니다.
