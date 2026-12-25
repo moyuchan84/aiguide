@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 분식집 기획서</title>
-<meta name="claude:search" content="채팅만 쓰던 40대 어른과 10대가 함께 실습하는 인터랙티브 AI 활용 가이드의 기획서. 분식집 그림을 눌러 프롬프트·MCP·Skills·하네스 같은 용어를 익히고, 읽기/발표 화면을 비교하고, 26개 장과 개발 도구 선택을 살펴본다. 단원별 설치 안내, API 키, DB, 묘사 대본, TTS, 요금제 비교, AI끼리 만드는 실습안도 있다. 빨강과 멜라민 그릇 초록을 쓴 한국어 웹 문서. AI 가이드 기획안, 커리큘럼, 강의 계획서.">
+<meta name="claude:search" content="채팅만 쓰던 40대 어른과 10대가 함께 실습하는 인터랙티브 AI 활용 가이드의 기획서. 분식집 그림을 눌러 프롬프트·MCP·Skills·하네스 같은 용어를 익히고, 읽기/발표 화면을 비교하고, 26개 장과 개발 도구 선택을 살펴본다. 단원별 설치 안내, API 키, DB, 묘사 대본, TTS, 요금제 비교, AI끼리 만드는 실습안과 연말 가족모임 진행표, 앱에 붙일 주문서 만들기도 있다. 빨강과 멜라민 그릇 초록을 쓴 한국어 웹 문서. AI 가이드 기획안, 커리큘럼, 강의 계획서.">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1210);--ink:light-dark(#2a1512,#fbeee8);--soft:light-dark(#6d4a43,#d3b3a9);--red:light-dark(#c9241a,#a51d15);--redtx:light-dark(#b81d14,#ff8d7c);--mint:light-dark(#d3ebdc,#1f3b30);--mintink:light-dark(#0f4430,#c3ecd5);--yel:#ffd23f;--line:light-dark(#e6d3cc,#4b332d);--card:light-dark(#fff6f0,#2a1c18)}
@@ -55,6 +55,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #lab .labt,#lab .labt th,#lab .labt td{border-color:#ffffff66}#lab .labt td::before{color:#ffe1da}
 #log p{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--bg)}#log b{font:400 18px/1.3 "Do Hyeon",sans-serif;color:var(--redtx);display:block}
 button:disabled{opacity:.4;cursor:default}
+.warn a{color:inherit}.warn .stack td::before{color:#6b4a10}.warn .stack th,.warn .stack td,.warn .stack tr{border-color:#2a151244}.warn thead th{border-bottom-color:#2a1512}
+input{font:16px "Noto Sans KR",sans-serif;min-height:46px;width:100%;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin-top:6px}
 </style>
 </head>
 <body>
@@ -64,6 +66,7 @@ button:disabled{opacity:.4;cursor:default}
 <h1>AI 분식집: 채팅만 쓰던 사람이 가게를 여는 가이드</h1>
 <p style="margin-top:18px">AI에게 묻기만 하던 40대와 10대가 문서·게임·앱·영상을 직접 만들고, 인터넷에 올리고, 반복 업무까지 맡기게 되는 실습형 웹 가이드입니다.</p>
 <p><strong>형식 결론:</strong> PPT 파일 대신 HTML 한 벌로 만듭니다. 평소에는 스크롤로 읽고, 버튼 하나로 발표 화면이 되게 합니다.</p>
+<p><strong>첫 무대는 연말 가족모임입니다.</strong> 휴대폰 Claude 앱으로 진행하고, 노트북이 있으면 더 멀리 갑니다.</p>
 <p>함께 있는 그림은 1막에 들어갈 실습의 시안입니다. 물건을 눌러 보세요. 어려운 용어를 모두 분식집 한 곳으로 설명합니다.</p>
 </div>
 <div class="stage">
@@ -88,9 +91,83 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </div></header>
 
-<nav aria-label="기획서 목차"><a href="#format">형식</a><a href="#people">대상</a><a href="#course">목차 26장</a><a href="#install">설치·실행</a><a href="#idea">기획·언어</a><a href="#github">GitHub</a><a href="#move">PC↔폰</a><a href="#tools">도구</a><a href="#plans">요금제</a><a href="#model">모델·에포트</a><a href="#system">시스템 구조</a><a href="#api">API·키</a><a href="#db">DB·AI 프로젝트</a><a href="#craft">묘사 만들기</a><a href="#video">영상·목소리</a><a href="#lab">AI끼리 만들기</a><a href="#build">제작</a><a href="#decide">결정할 것</a><a href="#check">확인 상태</a></nav>
+<nav aria-label="기획서 목차"><a href="#party">가족모임</a><a href="#format">형식</a><a href="#people">대상</a><a href="#course">목차 26장</a><a href="#install">설치·실행</a><a href="#idea">기획·언어</a><a href="#github">GitHub</a><a href="#move">PC↔폰</a><a href="#tools">도구</a><a href="#plans">요금제</a><a href="#model">모델·에포트</a><a href="#system">시스템 구조</a><a href="#api">API·키</a><a href="#db">DB·AI 프로젝트</a><a href="#craft">묘사 만들기</a><a href="#video">영상·목소리</a><a href="#lab">AI끼리 만들기</a><a href="#build">제작</a><a href="#decide">결정할 것</a><a href="#check">확인 상태</a></nav>
 
 <main>
+<section class="band warn" id="party"><div class="in">
+<h2>연말 가족모임: 같은 걸 함께 만들고, 각자 자기 것을 만든다</h2>
+<p>부모님, 아이들과 두 시간 동안 노는 코스입니다. <strong>콘셉트 익히기 → 다 같이 같은 작품 → 각자 나만의 작품 → 시식회</strong> 순서입니다. 26장을 다 배우지 않습니다. 오늘 익힐 말은 “주문하고, 맛보고, 고친다” 하나입니다.</p>
+<div class="grid wide">
+<div>
+<ol class="steps">
+<li><b>0~10분</b><span><strong>모이기.</strong> 어른 휴대폰 한 대에 두세 명씩 팀을 짭니다. 어르신과 아이를 섞습니다.</span></li>
+<li><b>10~25분</b><span><strong>종이 주문 놀이.</strong> 한 사람은 그림을 말로만 설명하고, 나머지는 듣고 그립니다. 다 다르게 나오면 성공입니다. “AI도 똑같아. 말 안 한 건 짐작해.”</span></li>
+<li><b>25~50분</b><span><strong>같은 목표.</strong> 모든 팀이 ‘우리 가족 2026 퀴즈’를 만듭니다. 같은 목표인데 결과가 다른 이유를 비교합니다.</span></li>
+<li><b>50~60분</b><span><strong>간식.</strong> 각자 만들고 싶은 것을 한 문장으로 말합니다.</span></li>
+<li><b>60~95분</b><span><strong>나만의 메뉴.</strong> 나만의 메뉴 주문서로 자기 작품을 만듭니다. 한 번 만들고, 두 번 고치면 끝입니다.</span></li>
+<li><b>95~115분</b><span><strong>시식회.</strong> 만든 사람이 아니라 다른 가족이 써 봅니다.</span></li>
+<li><b>115~120분</b><span><strong>남기기.</strong> 상을 주고, 가장 좋았던 주문 한 줄을 적어 둡니다.</span></li>
+</ol>
+<p>한 시간뿐이라면 종이 놀이 10분, 같은 목표 20분, 나만의 메뉴 20분, 시식회 10분으로 줄입니다.</p>
+</div>
+<div class="demo" style="align-self:start"><div class="scr" style="justify-content:flex-start">
+<h3>나만의 메뉴 주문서</h3>
+<p>고르면 Claude 앱에 붙여 넣을 주문이 완성됩니다. 당일에도 그대로 씁니다.</p>
+<p><strong>누구의 작품인가요?</strong></p><div class="btns" id="who" role="group" aria-label="만드는 사람"></div>
+<p><strong>무엇을 만들까요?</strong></p><div class="btns" id="what" role="group" aria-label="작품 종류"></div>
+<p><label for="love"><strong>좋아하는 것이나 꼭 넣을 이야기</strong></label><br><input id="love" maxlength="80" autocomplete="off"></p>
+<p><label for="gift"><strong>누구에게 보여 줄까요?</strong></label><br><input id="gift" maxlength="40" autocomplete="off"></p>
+<pre id="ord" style="margin:6px 0 12px"></pre>
+<div class="btns" style="margin:0"><button id="cpy">주문 복사</button></div><p id="cpd" aria-live="polite" style="margin:8px 0 0"></p>
+</div></div>
+</div>
+
+<h3 style="margin-top:34px">누구나 맡을 역할이 있습니다</h3>
+<div class="grid three">
+<div><p><strong>어르신은 비법 전수자.</strong> 레시피, 옛날이야기, 동네 추억처럼 AI가 절대 모르는 재료를 줍니다. 가장 중요한 역할이라고 먼저 말씀드립니다.</p></div>
+<div><p><strong>아이는 메뉴 개발자이자 심사위원.</strong> 규칙을 정하고, 눌러 보고, 이상한 곳을 찾습니다. “더 재밌게” 대신 “무엇이 어떻게 되면”으로 말하게 돕습니다.</p></div>
+<div><p><strong>어른은 주방장.</strong> 자기 계정으로 직접 입력하고 결과를 먼저 확인합니다. 어르신도 계정이 있으면 자기 휴대폰으로 합니다.</p></div>
+</div>
+<p>Claude는 만 18세 이상만 계정을 만들고 쓸 수 있고, 로그인 하나를 여럿이 나눠 쓰는 것도 지원하지 않습니다. 그래서 아이에게 휴대폰을 넘겨 대화하게 하지 않고, <strong>아이의 말을 계정 주인이 옮겨 입력</strong>합니다. 완성된 작품은 아이가 마음껏 눌러 봅니다.</p>
+
+<h3 style="margin-top:28px">같은 콘셉트로 나오는 서로 다른 작품</h3>
+<table class="stack"><thead><tr><th>만든 사람</th><th>작품 예</th><th>넣는 재료</th><th>시식회에서 할 일</th></tr></thead><tbody>
+<tr><td>할머니</td><td>손맛 레시피 카드</td><td>“간장은 이만큼” 같은 말씀 그대로</td><td>가족이 빠진 순서 찾기</td></tr>
+<tr><td>할아버지</td><td>눌러서 넘기는 옛날이야기</td><td>어릴 적 겨울 이야기 세 장면</td><td>다음에 무슨 일이 생겼을지 맞히기</td></tr>
+<tr><td>아빠·엄마</td><td>2027년 가족 소원 뽑기</td><td>가고 싶은 곳, 하고 싶은 일</td><td>한 명씩 뽑고 약속하기</td></tr>
+<tr><td>10대</td><td>가족 캐릭터 피하기 게임</td><td>가족 별명과 말버릇</td><td>최고 점수 겨루기. 점수는 종이에 적기</td></tr>
+<tr><td>어린이</td><td>엉뚱한 동물 도감</td><td>직접 지은 이름과 울음소리</td><td>울음소리 따라 하기</td></tr>
+</tbody></table>
+
+<h3 style="margin-top:34px">휴대폰 앱으로 할 것, 노트북이 있으면 좋은 것</h3>
+<table class="stack"><thead><tr><th>하는 일</th><th>휴대폰 앱</th><th>노트북</th></tr></thead><tbody>
+<tr><td>주문하기</td><td>가장 좋음. 한국어 받아쓰기로 말하듯 입력(베타)</td><td>긴 글을 고칠 때 편함</td></tr>
+<tr><td>퀴즈·이야기·작은 게임 만들기</td><td>됨. 무료도 가능</td><td>됨. 화면을 넓게 보며 고침</td></tr>
+<tr><td>다 같이 보기</td><td>휴대폰을 돌려 가며 보기</td><td>가장 좋음. TV에 연결해 시식회</td></tr>
+<tr><td>작품을 링크로 보내기</td><td>앱에서는 공유 설정을 못 바꿈</td><td>웹이나 데스크톱 앱에서 설정. 무료는 가입 30일이 지나야 하고 작품 종류에 제한이 있을 수 있음</td></tr>
+<tr><td>점수나 글을 작품에 저장하기</td><td>안 됨. 종이나 화면 캡처로 대신</td><td>유료 요금제의 웹·데스크톱에서 가능</td></tr>
+<tr><td>진짜 주소로 공개하기</td><td>유료면 Code 탭에서 GitHub 저장소로 작업</td><td>가장 좋음. GitHub Pages까지 이어 감</td></tr>
+<tr><td>내 폴더 정리, 크롬 제어, 영상 합치기</td><td>지시와 확인 정도</td><td>노트북이 필요함</td></tr>
+</tbody></table>
+<p style="margin-top:14px"><strong>노트북 보너스 코너 (20분):</strong> 시식회에서 뽑힌 작품 하나를 노트북에서 다듬어 가족 페이지로 공개합니다. 공개 주소는 누구나 볼 수 있으니 실명, 사진, 전화번호, 학교 이름을 빼고 별명만 남깁니다.</p>
+
+<div class="grid two" style="margin-top:28px">
+<div><h3>모두가 함께 만드는 첫 주문</h3><pre>우리 가족이 함께 풀 퀴즈를 휴대폰에서 눌러서
+하는 작품으로 만들어 줘.
+- 문제 5개, 보기 3개씩, 글씨는 아주 크게
+- 70대와 8살이 같이 웃을 수 있게
+- 답을 고르면 재미있는 한마디가 나오게
+- 이 이야기로만 문제를 내 줘:
+  [올해 있었던 일 다섯 가지를 별명으로]
+만든 다음, 사실과 다른 문제가 있는지
+우리에게 확인해 줘.</pre>
+<h3>고치는 말은 이 틀 하나로</h3><p>“<strong>[어디]</strong>가 <strong>[지금 이래서]</strong> <strong>[이렇게]</strong> 바꿔 줘.”<br>예: “첫 화면 글씨가 작아서 할머니가 못 읽어. 두 배로 키워 줘.”</p></div>
+<div><h3>전날 확인할 것</h3><ul><li>어른마다 앱을 새 버전으로 올리고 자기 계정으로 로그인</li><li>설정의 기능 항목에서 코드 실행과 파일 만들기가 켜져 있는지 확인</li><li>각 휴대폰에서 위 퀴즈를 한 번 만들어 보고 눌러 보기</li><li>받아쓰기와 사진 넣기 시험, 마이크 허용</li><li>노트북을 쓴다면 TV 연결과 링크 공유까지 시험</li><li>와이파이, 충전기, 종이와 펜</li></ul>
+<h3>당일 막히면</h3><ul><li><strong>한도에 닿음:</strong> 다른 어른의 휴대폰으로 팀을 합칩니다. 한 계정에 몰지 않으려고 처음부터 나눠 시작합니다.</li><li><strong>작품이 안 열림:</strong> “휴대폰에서 바로 되는 더 단순한 버전으로”라고 부탁합니다.</li><li><strong>인터넷이 느림:</strong> 종이 주문 놀이를 한 판 더 합니다. 이 가이드의 눌러 보는 실습은 한 번 열어 두면 계속 됩니다.</li></ul>
+<h3>모두 받는 상</h3><p>주문왕상, 엉뚱상, 뭉클상, 한 판 더 상, 매의 눈상. 사람 수만큼 만들어 빠지는 사람이 없게 합니다.</p></div>
+</div>
+</div></section>
+
 <section class="band" id="format"><div class="in grid wide">
 <div>
 <h2>PPT 느낌은 살리고, 파일은 HTML로</h2>
@@ -121,6 +198,7 @@ button:disabled{opacity:.4;cursor:default}
 <h2>7막 26장: 메뉴 하나가 가게가 되기까지</h2>
 <p>모든 장이 같은 작품 하나를 이어서 만듭니다. 기본 작품은 <strong>‘떡볶이 타이쿤’ 미니 게임과 가게 소개 페이지</strong>입니다. 앞 장의 결과가 다음 장의 재료가 되고, 어디서 시작해도 되도록 장마다 완성본을 내려받게 합니다.</p>
 <div class="btns" id="flt" role="group" aria-label="코스 고르기"></div>
+<div class="btns" id="dev" role="group" aria-label="기기 고르기"></div>
 <p id="fsum" aria-live="polite"></p>
 <div id="chs"></div>
 <p style="margin-top:18px"><small>시간은 기획 목표치입니다. 시범 수업에서 재고 고칩니다.</small></p>
@@ -560,6 +638,7 @@ ffmpeg -i video.mp4 -i voice.wav -i bgm.mp3 -filter_complex "[1:a]apad[v];[2:a]v
 <p>독자가 이 가이드의 소스도 열어 보고 배울 수 있게, 빌드 과정 없는 <strong>HTML + CSS + JavaScript</strong>로 만듭니다. Three.js는 필요한 장에서만 불러옵니다.</p>
 <pre>aiguide/
 ├─ index.html          분식집 지도(첫 화면)
+├─ party.html          연말 가족모임판
 ├─ ch/01.html … 26.html
 ├─ assets/
 │  ├─ guide.css        공통 모양
@@ -578,7 +657,7 @@ ffmpeg -i video.mp4 -i voice.wav -i bgm.mp3 -filter_complex "[1:a]apad[v];[2:a]v
 <h3>꼭 지킬 품질 기준</h3>
 <ul><li>휴대폰 360px 폭에서 가로로 밀리지 않습니다.</li><li>본문 16px 이상, 키보드로 모든 실습이 가능합니다.</li><li>진도와 답은 그 사람의 브라우저에만 저장하고, 로그인이나 추적을 넣지 않습니다.</li><li>제품 정보에 확인 날짜를 표시하고, 90일이 지나면 “다시 확인 필요”로 바꿉니다.</li></ul>
 <h3>만드는 순서</h3>
-<ol><li><strong>맛보기:</strong> 첫 화면, 공통 틀, 2·3장을 만들어 어른 한 명과 10대 한 명이 써 봅니다.</li><li><strong>핵심 줄기:</strong> 5~10장. 아이디어가 실제 주소로 올라가는 길을 완성합니다.</li><li><strong>자동화:</strong> 11~16장. 직접 시험한 화면만 싣습니다.</li><li><strong>본사 시스템:</strong> 17~21장. 점수판과 답글 도우미를 실제로 운영해 보고 비용과 보안을 점검합니다.</li><li><strong>홍보실:</strong> 22~24장. 내려받는 묘사 양식과 영상 틀을 더합니다.</li><li><strong>야간 연구소:</strong> 25~26장. 우리가 먼저 일주일 돌려 보고 비용, 실패, 결과물을 그대로 공개합니다.</li></ol>
+<ol><li><strong>가족모임판:</strong> 휴대폰용 한 페이지(party.html). 진행표, 주문서, 용어 그림, 종이 놀이 카드, 상장을 담아 연말 모임에서 실제로 써 봅니다.</li><li><strong>맛보기:</strong> 첫 화면, 공통 틀, 2·3장을 만들어 어른 한 명과 10대 한 명이 써 봅니다.</li><li><strong>핵심 줄기:</strong> 5~10장. 아이디어가 실제 주소로 올라가는 길을 완성합니다.</li><li><strong>자동화:</strong> 11~16장. 직접 시험한 화면만 싣습니다.</li><li><strong>본사 시스템:</strong> 17~21장. 점수판과 답글 도우미를 실제로 운영해 보고 비용과 보안을 점검합니다.</li><li><strong>홍보실:</strong> 22~24장. 내려받는 묘사 양식과 영상 틀을 더합니다.</li><li><strong>야간 연구소:</strong> 25~26장. 우리가 먼저 일주일 돌려 보고 비용, 실패, 결과물을 그대로 공개합니다.</li></ol>
 <p><strong>통과 기준:</strong> 처음 보는 사람이 도움 없이 2장을 끝내고, 프롬프트와 Skills의 차이를 자기 말로 설명합니다.</p>
 </div>
 </div>
@@ -591,7 +670,7 @@ ffmpeg -i video.mp4 -i voice.wav -i bgm.mp3 -filter_complex "[1:a]apad[v];[2:a]v
 <tr><td>분식집 세계관으로 갈까요?</td><td>예. 26장을 비유 하나로 잇습니다</td><td>그림과 예제 작품 전체</td></tr>
 <tr><td>실습 도구는 무엇이 중심인가요?</td><td>Claude 중심, Gemini를 무료 대안으로 병기</td><td>8~15장의 화면과 순서</td></tr>
 <tr><td>혼자 읽기와 강의 중 어느 쪽이 먼저인가요?</td><td>혼자 읽기. 발표 화면은 자동 제공</td><td>한 화면의 글 양, 강사용 메모</td></tr>
-<tr><td>첫 공개 범위는요?</td><td>맛보기(첫 화면 + 2·3장)부터</td><td>반응을 보기 전 들이는 작업량</td></tr>
+<tr><td>첫 공개 범위는요?</td><td>가족모임판 한 페이지부터. 모임 뒤 첫 화면과 2·3장</td><td>반응을 보기 전 들이는 작업량</td></tr>
 </tbody></table>
 </div></section>
 
@@ -599,9 +678,9 @@ ffmpeg -i video.mp4 -i voice.wav -i bgm.mp3 -filter_complex "[1:a]apad[v];[2:a]v
 <h2>어디까지 확인했나</h2>
 <p>2026년 12월 25일 기준입니다. 가이드 본문을 쓸 때 원문을 다시 엽니다.</p>
 <div class="grid three">
-<div><h3>원문을 읽고 확인</h3><ul><li><a href="https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork">Dispatch 종료와 대체 방법</a></li><li>Cowork 요금제·서버 실행·예약 작업 (Claude 도움말)</li><li><a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, <a href="https://code.claude.com/docs/en/claude-code-on-the-web">클라우드 세션</a>, <a href="https://code.claude.com/docs/en/chrome">Chrome</a>, <a href="https://code.claude.com/docs/en/skills">Skills</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks">예약</a></li><li><a href="https://www.anthropic.com/legal/consumer-terms">Claude 나이 조건</a></li><li><a href="https://claude.com/pricing">Claude 요금제</a>, <a href="https://github.com/anthropics/claude-code-action">Claude GitHub 작업</a>, <a href="https://github.com/google-github-actions/run-gemini-cli">Gemini GitHub 작업</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">모델과 가격</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/effort">에포트</a>, <a href="https://code.claude.com/docs/en/model-config">모델 설정</a></li><li><a href="https://code.claude.com/docs/en/context-window">컨텍스트</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits">두 가지 한도</a></li><li><a href="https://platform.claude.com/docs/en/get-api-key">Claude API 키 발급</a>, <a href="https://code.claude.com/docs/en/setup">Claude Code 설치</a></li><li>Supabase 키와 권한 (공식 문서 원본)</li><li>영상·음성 도구 라이선스 (각 저장소 파일)</li><li>직접 실행: 점수판 SQL, FFmpeg 명령 두 개</li></ul></div>
+<div><h3>원문을 읽고 확인</h3><ul><li><a href="https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork">Dispatch 종료와 대체 방법</a></li><li>Cowork 요금제·서버 실행·예약 작업 (Claude 도움말)</li><li><a href="https://code.claude.com/docs/en/remote-control">Remote Control</a>, <a href="https://code.claude.com/docs/en/claude-code-on-the-web">클라우드 세션</a>, <a href="https://code.claude.com/docs/en/chrome">Chrome</a>, <a href="https://code.claude.com/docs/en/skills">Skills</a>, <a href="https://code.claude.com/docs/en/scheduled-tasks">예약</a></li><li><a href="https://www.anthropic.com/legal/consumer-terms">Claude 나이 조건</a></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">앱에서 작품 만들기</a>, <a href="https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts">공유 조건</a>, <a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">한국어 받아쓰기</a></li><li><a href="https://claude.com/pricing">Claude 요금제</a>, <a href="https://github.com/anthropics/claude-code-action">Claude GitHub 작업</a>, <a href="https://github.com/google-github-actions/run-gemini-cli">Gemini GitHub 작업</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">모델과 가격</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/effort">에포트</a>, <a href="https://code.claude.com/docs/en/model-config">모델 설정</a></li><li><a href="https://code.claude.com/docs/en/context-window">컨텍스트</a>, <a href="https://code.claude.com/docs/en/memory">메모리</a>, <a href="https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits">두 가지 한도</a></li><li><a href="https://platform.claude.com/docs/en/get-api-key">Claude API 키 발급</a>, <a href="https://code.claude.com/docs/en/setup">Claude Code 설치</a></li><li>Supabase 키와 권한 (공식 문서 원본)</li><li>영상·음성 도구 라이선스 (각 저장소 파일)</li><li>직접 실행: 점수판 SQL, FFmpeg 명령 두 개</li></ul></div>
 <div><h3>검색 결과로만 확인</h3><ul><li><a href="https://www.koreajoongangdaily.com/business/anthropic-launches-claude-duet-in-korea/13018323">Duet 한국 공개</a></li><li><a href="https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/">Muse 한국 출시</a>, <a href="https://www.etnews.com/20261210000277">요금</a></li><li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">Gemini Agent</a></li><li><a href="https://byline.network/2026/11/27_2918273/">피클 기능과 요금</a></li><li><a href="https://www.androidauthority.com/android-sideloading-changes-timeline-3679204/">안드로이드 앱 설치 제도</a></li><li><a href="https://wikidocs.net/blog/@ai_agent_skill/34428/">Gemini 한국 요금제와 사용량 배수</a></li><li><a href="https://corsair.dev/blog/claude-duet-connectors">Duet</a>·<a href="https://anythingmcp.com/guides/connect-github-to-muse">Muse</a>의 외부 연결, <a href="https://support.google.com/gemini/answer/17209137?hl=en">Gemini 맞춤 연결 조건</a></li><li><a href="https://aistudio.google.com/docs/rate-limits">Gemini API 무료 등급</a>과 데이터 사용</li><li><a href="https://convika.com/compare/vercel-hobby-commercial-use/">Vercel 무료 요금제 조건</a>, <a href="https://expresstech.io/supabase-free-tier/">Supabase 무료 한도</a></li></ul></div>
-<div><h3>아직 확인 못 함</h3><ul><li>Gemini·Antigravity의 한국 나이 조건과 무료 한도</li><li>Gemini·Muse의 모델 단계와 컨텍스트 관리 방식</li><li>Duet·Muse·Gemini Agent를 한 저장소에 실제로 연결해 보기</li><li>야간 연구소의 하룻밤 비용</li><li>MeloTTS 한국어 음질과 최신 컴퓨터 설치</li><li>AI 영상 생성 서비스의 무료 한도와 상업 조건</li><li>단원별 설치 안내를 실제 윈도우·맥에서 따라 해 보기</li><li>Muse와 피클의 나이 조건</li><li>피클의 개인정보 저장 방식</li><li>크롬의 Gemini 자동 탐색: 미국·인도만 지원한다는 안내가 있어 한국 실습에서 제외</li></ul></div>
+<div><h3>아직 확인 못 함</h3><ul><li>Gemini·Antigravity의 한국 나이 조건과 무료 한도</li><li>Gemini·Muse의 모델 단계와 컨텍스트 관리 방식</li><li>무료 계정에서 게임 같은 작품의 링크 공유 범위</li><li>앱에서 사진 넣기의 세부 조건</li><li>Duet·Muse·Gemini Agent를 한 저장소에 실제로 연결해 보기</li><li>야간 연구소의 하룻밤 비용</li><li>MeloTTS 한국어 음질과 최신 컴퓨터 설치</li><li>AI 영상 생성 서비스의 무료 한도와 상업 조건</li><li>단원별 설치 안내를 실제 윈도우·맥에서 따라 해 보기</li><li>Muse와 피클의 나이 조건</li><li>피클의 개인정보 저장 방식</li><li>크롬의 Gemini 자동 탐색: 미국·인도만 지원한다는 안내가 있어 한국 실습에서 제외</li></ul></div>
 </div>
 </div></section>
 </main>
@@ -651,9 +730,12 @@ const C=[
 [6,'AI 팀 짜기','역할 나누기, 공용 게시판, 만든 AI와 심사하는 AI 분리, 멈춤 규칙','재료 카드를 뽑아 AI 회의 재생하기','Claude와 Gemini 사이에서 사람이 우체부 되기',30,'fwb'],
 [6,'야간 신메뉴 연구소','GitHub에서 여러 AI가 제안, 제작, 심사하고 비서가 아침에 보고','예산과 중단 조건 정하기','하룻밤에 새 미니 게임 후보 하나 만들기',60,'fwb']];
 const names={a:'전체 과정',f:'가족 코스',w:'직장인 코스',b:'사장님 코스'};
-group($('flt'),Object.entries(names),k=>{const L=C.map((c,i)=>[...c,i+1]).filter(c=>k==='a'||c[6].includes(k)),m=L.reduce((s,c)=>s+c[5],0);
+const DV='aamaaaamlmlmmlaaallllalmal',DN={a:'휴대폰 앱으로 충분',m:'앱으로 시작, 노트북이 편함',l:'노트북 필요'};let cs='a',dv='x';
+const list=()=>{const k=cs,L=C.map((c,i)=>[...c,i+1]).filter(c=>(k==='a'||c[6].includes(k))&&(dv==='x'||DV[c[7]-1]===dv)),m=L.reduce((s,c)=>s+c[5],0);
  $('fsum').textContent=`${names[k]}: ${L.length}개 장, 목표 시간 합계 약 ${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`;
- $('chs').innerHTML=acts.map((a,n)=>{const R=L.filter(c=>c[0]===n);return R.length?`<div class="act">${a}</div>`+R.map(c=>`<article class="ch"><div><h3>${c[7]}. ${c[1]}</h3><span class="m">${c[5]}분 · ${k==='a'?[...c[6]].map(x=>names[x].replace(' 코스','')).join(', '):names[k]}</span></div><p>${c[2]}</p><div><p><strong>눌러 보기:</strong> ${c[3]}</p><p><strong>직접 하기:</strong> ${c[4]}</p></div></article>`).join(''):''}).join('')});
+ $('chs').innerHTML=acts.map((a,n)=>{const R=L.filter(c=>c[0]===n);return R.length?`<div class="act">${a}</div>`+R.map(c=>`<article class="ch"><div><h3>${c[7]}. ${c[1]}</h3><span class="m">${c[5]}분 · ${k==='a'?[...c[6]].map(x=>names[x].replace(' 코스','')).join(', '):names[k]}<br>${DN[DV[c[7]-1]]}</span></div><p>${c[2]}</p><div><p><strong>눌러 보기:</strong> ${c[3]}</p><p><strong>직접 하기:</strong> ${c[4]}</p></div></article>`).join(''):''}).join('')};
+group($('dev'),[['x','모든 기기'],...Object.entries(DN)],k=>{dv=k;list()});
+group($('flt'),Object.entries(names),k=>{cs=k;list()});
 const W={game:['게임·소개 페이지','HTML + CSS + JavaScript','설치 없이 브라우저에서 바로 열리고, GitHub Pages에 그대로 올라갑니다.','화면(HTML·CSS) → 게임 규칙(JS) → 점수 저장(브라우저)','여러 사람이 점수를 함께 보려면 서버나 외부 저장소가 추가로 필요합니다.'],auto:['업무 자동화','Python','엑셀, PDF, 파일 정리에 쓰는 도구가 많고 문장이 읽기 쉽습니다.','입력 폴더 → 처리 → 검사 → 결과 폴더','원본은 절대 덮어쓰지 않고 새 파일로 저장하게 합니다.'],app:['휴대폰 앱','웹 기술 + Capacitor','이미 만든 웹 게임을 다시 쓰지 않고 APK로 담습니다.','웹 화면 → Capacitor 포장 → APK','카메라나 알림을 깊게 쓰는 앱이라면 Flutter나 Kotlin을 비교합니다.'],video:['홍보 영상','HTML + HyperFrames','글자, 사진, 움직임을 코드로 고치고 같은 틀을 다시 씁니다.','장면 스펙 → HTML 장면 → 미리보기 → MP4','한 번만 만들 짧은 편집이면 Shotcut이 더 빠를 수 있습니다.'],service:['로그인 있는 서비스','TypeScript + 데이터베이스','화면과 서버를 한 언어로 만들 수 있습니다.','화면 → 서버(권한 확인) → 데이터베이스','회원 정보는 첫 작품으로 권하지 않습니다. 저장 없는 시제품부터 만듭니다.']};
 group($('want'),Object.entries(W).map(([k,v])=>[k,v[0]]),k=>{const v=W[k];$('rec').innerHTML=`<p class="big" style="font-size:32px">${v[1]}</p><p>${v[2]}</p><p><strong>구조</strong><br>${v[3]}</p><p><strong>주의</strong><br>${v[4]}</p>`});
 const E=[['low','약불','짧은 질문, 단순 정리','빠르고 적게 씁니다. 대신 도구를 덜 쓰고 스스로 확인하는 일도 줄어듭니다.','긴 작업에서는 검색이나 검사를 건너뛸 수 있습니다.'],['medium','중불 (기본값)','매일 하는 문서, 코딩, 조사','품질과 사용량의 균형점입니다.','대부분 여기서 시작하고, 부족할 때만 올립니다.'],['high','강불','틀리면 곤란한 일, 검토와 검증','더 많이 생각하고 도구를 더 부르며 꼼꼼히 봅니다.','시간과 사용량이 늘어납니다. 능력 향상의 대부분은 이 단계에서 이미 나옵니다.'],['xhigh','센불','30분 넘게 이어지는 긴 작업, 깊은 추론','긴 호흡으로 여러 단계를 이어 갑니다.','간단한 일에 쓰면 기다림만 길어집니다.'],['max','최대 화력','다른 단계로 풀리지 않은 어려운 문제','사용량을 아끼지 않습니다.','지나치게 고민하거나, 훨씬 많이 쓰고도 나아지지 않을 수 있습니다.']];
@@ -729,6 +811,14 @@ let mx,st;const say=()=>[['Muse','“비 오는 날 간식과 짧은 한 판 게
 const show=()=>{const S=say();$('mix').innerHTML=`<strong>오늘의 재료:</strong> ${mx.join(' + ')}`;$('log').innerHTML=S.slice(0,st).map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('');$('next').disabled=st>=S.length};
 const mixUp=()=>{const o=mx&&mx.join();do mx=MX.map(a=>a[Math.random()*a.length|0]);while(mx.join()===o);st=2;show()};
 mx=MX.map(a=>a[0]);st=2;show();$('draw').onclick=mixUp;$('next').onclick=()=>{st++;show()};$('again').onclick=()=>{st=1;show()};
+const WHO={e:['어르신','70대인 내가 만드는 작품이야. 글씨는 아주 크게, 버튼은 적게 해 줘.','어릴 적 겨울에 먹던 군고구마'],g:['어른','어른인 내가 만드는 작품이야.','내년에 가족과 가고 싶은 바다'],t:['10대','10대 아이가 낸 아이디어를 어른인 내가 대신 입력하고 있어. 유치하지 않게 해 줘.','고양이와 우주, 빠른 음악 느낌'],k:['어린이','8살 아이가 낸 아이디어를 어른인 내가 대신 입력하고 있어. 쉬운 말과 큰 그림으로 해 줘.','방귀 뀌는 공룡']};
+const WHAT={game:['미니 게임','휴대폰에서 손가락 하나로 하는 30초 게임','시작, 한 판, 다시 하기만 넣고 점수는 화면에만 보여 줘.'],book:['이야기책','화면을 눌러 넘기는 여섯 장짜리 이야기책','장마다 한두 문장과 간단한 그림을 넣고 마지막에 반전 하나를 줘.'],card:['비법 카드','비법이나 레시피를 한 단계씩 넘겨 보는 카드','내가 말한 표현을 그대로 살리고, 빠진 단계가 있으면 지어내지 말고 물어봐 줘.'],quiz:['가족 퀴즈','보기를 눌러 맞히는 다섯 문제 퀴즈','내가 알려 준 사실로만 문제를 내고 틀려도 웃긴 한마디를 해 줘.'],wish:['소원 뽑기','버튼을 누르면 한 장씩 나오는 2027년 소원 뽑기','카드 열 장을 만들고 모두 실제로 할 수 있는 작은 약속으로 해 줘.']};
+let who='e',what='card';const mem={get:()=>{try{return JSON.parse(sessionStorage.getItem('order')||'{}')}catch{return{}}},set:v=>{try{sessionStorage.setItem('order',JSON.stringify(v))}catch{}}};
+const ord=()=>{const w=WHO[who],t=WHAT[what],l=$('love').value.trim()||w[2],g=$('gift').value.trim()||'우리 가족';$('love').placeholder='예: '+w[2];$('gift').placeholder='예: 우리 가족';$('ord').textContent=`${t[1]}을 만들어 줘.\n${w[1]}\n\n- 꼭 넣을 것: ${l}\n- 보여 줄 사람: ${g}\n- ${t[2]}\n- 휴대폰 세로 화면에서 바로 눌러 볼 수 있는 작품으로.\n- 실명이나 연락처는 쓰지 말고 별명만 써 줘.\n\n만들기 전에 결과를 크게 바꿀 질문을 두 개만 해 줘.`.replace(/([가-힣])을 만들어 줘\./,(m,c)=>c+((c.charCodeAt(0)-0xAC00)%28?'을':'를')+' 만들어 줘.');$('cpd').textContent='';mem.set({who,what,love:$('love').value,gift:$('gift').value})};
+const old=mem.get();$('love').value=old.love||'';$('gift').value=old.gift||'';
+group($('who'),Object.entries(WHO).map(([k,v])=>[k,v[0]]),k=>{who=k;if(what)ord()});group($('what'),Object.entries(WHAT).map(([k,v])=>[k,v[0]]),k=>{what=k;ord()});
+$('who').querySelector(`[data-k="${old.who in WHO?old.who:'e'}"]`).click();$('what').querySelector(`[data-k="${old.what in WHAT?old.what:'card'}"]`).click();
+$('love').oninput=$('gift').oninput=ord;$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText($('ord').textContent);$('cpd').textContent='복사했습니다. Claude 앱의 새 대화에 붙여 넣으세요.'}catch{const x=getSelection();x.selectAllChildren($('ord'));$('cpd').textContent='글을 선택해 두었습니다. 길게 눌러 복사하세요.'}};
 A('.stack').forEach(t=>[...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=t.tHead.rows[0].cells[i].textContent)));
 }</script>
 </body></html>
