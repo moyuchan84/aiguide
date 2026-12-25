@@ -16,7 +16,7 @@
 <section id="home" class="view"><div class="band home"><div class="in grid two" style="align-items:center">
 <div><h1>온 가족이 여는 AI 분식집</h1><p style="margin-top:14px">AI에게 묻기만 하던 사람도 오늘은 주문하고, 맛보고, 고쳐서 나만의 작품을 만듭니다.</p>
 <div class="doors"><button class="door" data-go="party"><span class="dh">2시간 코스</span>가족이 모인 날 바로 시작합니다. 타이머와 놀이 도구가 들어 있습니다.</button><button class="door" data-go="shop"><span class="dh">자세히 배우기</span>주방의 물건 하나하나로 AI 용어를 천천히 익힙니다.</button></div>
-<p style="margin-top:18px">두 코스는 이어져 있습니다. 2시간 코스를 하다가 궁금한 말을 누르면 자세한 설명이 펼쳐집니다. 그림 속 물건을 눌러도 됩니다.</p><div class="btns"><button data-go="d-party-1">발표 화면으로 보기</button></div></div>
+<p style="margin-top:18px">두 코스는 이어져 있습니다. 2시간 코스를 하다가 궁금한 말을 누르면 자세한 설명이 펼쳐집니다. 그림 속 물건을 눌러도 됩니다.</p><div class="btns"><button data-go="d-party-1">발표 화면으로 보기</button><a class="btn" style="color:inherit" href="setup.html">설치 따라 하기</a></div></div>
 <div class="stage" id="k1"><svg viewBox="0 0 720 520" role="group" aria-label="분식집 주방 그림. 물건마다 AI 용어가 하나씩 연결되어 있다">
 <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3dc"/><stop offset="1" stop-color="#fbdcae"/></linearGradient><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#dfe5e6"/><stop offset="1" stop-color="#94a3a6"/></linearGradient><pattern id="speck" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#8fcbaa"/><circle cx="5" cy="5" r="1.7" fill="#e9fff3"/><circle cx="16" cy="12" r="1.4" fill="#4f9673"/></pattern></defs>
 <rect width="720" height="520" fill="url(#wall)"/>
@@ -34,7 +34,7 @@
 <g class="hot" data-k="phone"><rect x="634" y="304" width="60" height="98" rx="10" fill="#2a1512"/><rect x="640" y="314" width="48" height="76" rx="3" fill="#bfe3f2"/><circle cx="664" cy="346" r="13" fill="#fff"/><path d="M660 338l12 8-12 8z" fill="#c9241a"/><text x="664" y="294" text-anchor="middle" fill="#2a1512">휴대폰</text><rect class="halo" x="626" y="266" width="76" height="142" rx="8"/></g>
 <g class="hot" data-k="pages"><ellipse cx="360" cy="478" rx="176" ry="31" fill="#6e3d1b"/><ellipse cx="360" cy="467" rx="176" ry="33" fill="url(#speck)"/><ellipse cx="360" cy="463" rx="140" ry="23" fill="#b9e2cb"/><text x="360" y="472" text-anchor="middle" fill="#0f4430">손님상에 내기</text><ellipse class="halo" cx="360" cy="469" rx="186" ry="42"/></g>
 </svg></div>
-</div></div></section>
+</div></div><div class="band"><div class="in"><h2>이런 이야기입니다</h2><div id="cst"></div></div></div></section>
 
 <section id="party" class="view" hidden>
 <div class="band yel"><div class="in">
@@ -47,7 +47,7 @@
 <div class="track" id="trk" role="group" aria-label="진행 순서"></div>
 </div></div>
 <div class="band"><div class="in" id="body"></div></div>
-<div class="band yel" id="prep"><div class="in"><h2>전날 준비 확인</h2><div class="grid two"><div id="chks"></div><div>
+<div class="band yel" id="prep"><div class="in"><h2>전날 준비 확인</h2><div class="btns"><a class="btn" style="color:inherit" href="setup.html#app">휴대폰에 Claude 설치하기</a></div><div class="grid two"><div id="chks"></div><div>
 <h3>꼭 지킬 약속</h3><ul><li>Claude는 만 18세 이상만 계정을 만들고 쓸 수 있습니다. 아이의 말은 <strong>계정 주인인 어른이 옮겨 입력</strong>합니다.</li><li>계정 하나를 여럿이 나눠 쓰지 않습니다. 어른은 각자 자기 휴대폰을 씁니다.</li><li>실명, 연락처, 학교 이름은 넣지 않고 별명을 씁니다.</li><li>AI는 그럴듯하게 틀릴 수 있습니다. 가족 이야기는 가족이 확인합니다.</li></ul>
 <h3>당일 막히면</h3><ul><li><strong>사용 한도에 닿음:</strong> 다른 어른의 휴대폰으로 팀을 합칩니다.</li><li><strong>작품이 안 열림:</strong> “휴대폰에서 바로 되는 더 단순한 버전으로 만들어 줘.”</li><li><strong>인터넷이 느림:</strong> 종이 놀이를 한 판 더 합니다.</li></ul></div></div></div></div>
 </section>
@@ -98,7 +98,7 @@
 <div class="back" id="back" hidden><span><span class="dh" id="bkt"></span></span><button data-go="party">2시간 코스로 돌아가기</button></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="b"><div id="dc"></div><div class="btns" style="margin:0"><button class="pri" id="dx">닫고 계속하기</button><button id="dm">분식집에서 더 보기</button></div></div></dialog>
 
-<script src="deck.js"></script>
+<script src="deck.js"></script><script src="comic.js"></script>
 <script>{
 const $=i=>document.getElementById(i),Q=(s,e=document)=>[...e.querySelectorAll(s)],esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const K='bunsik-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
@@ -124,13 +124,14 @@ const CON=[
 ['clock','알람','스케줄러','정한 시간에 AI가 일을 시작하게 합니다.','새벽에 재료를 다듬어 두면 아침 장사가 편합니다. “매주 월요일 아침에 이번 주 할 일을 정리해 줘”처럼 맡깁니다. 메일 보내기나 결제처럼 되돌릴 수 없는 일은 <strong>초안까지만</strong> 시킵니다. Claude에서는 유료 요금제 기능입니다.','매주 같은 부탁을 직접 입력하기','월요일 아침 요약을 예약해 두고 확인만 하기','내가 매주 반복하는 일을 물어보고, 예약해도 안전한 것만 골라 줘.','오늘은 타이머가 알람 역할을 합니다.'],
 ['phone','휴대폰','이어받기','PC에서 하던 일을 휴대폰에서, 휴대폰에서 하던 일을 PC에서 이어 갑니다.','가게 밖에서도 주방에 전화할 수 있습니다. Claude 앱의 채팅은 같은 계정이면 PC에서도 보입니다. 코드 작업은 <strong>서버에서 돌리면 PC를 꺼도 되고, 내 PC에서 돌리면 켜 두어야</strong> 합니다. 코드 작업은 유료 요금제가 필요합니다.','파일을 메일로 나에게 보내기','같은 계정으로 열어 이어서 하기','오늘 휴대폰에서 만든 것을 노트북에서 더 다듬으려면 무엇부터 하면 좋을지 알려 줘.','오늘 만든 작품은 집에 가서 노트북으로 이어서 고칠 수 있습니다.']];
 const by=k=>CON.find(c=>c[0]===k);
-const conHTML=(c,full)=>`<h3>${c[1]} = ${c[2]}</h3><p><strong>${c[3]}</strong></p><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div>`+(full?`<p><strong>직접 해 보기</strong></p><pre>${c[7]}</pre><div class="btns"><button data-cp="${c[0]}">복사</button><button data-go="party">2시간 코스에서 쓰기</button></div><p class="cpm" aria-live="polite"></p>`:'')+`<p><strong>2시간 코스에서는:</strong> ${c[8]}</p>`;
+const conHTML=(c,full)=>`<h3>${c[1]} = ${c[2]}</h3>${Comic.html(c[0])}<p class="key">${c[3]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div><details class="more"><summary>조금 더 자세히</summary><p>${c[4]}</p><p><strong>2시간 코스에서는:</strong> ${c[8]}</p></details>`+(full?`<p><strong>직접 해 보기</strong></p><pre>${c[7]}</pre><div class="btns"><button data-cp="${c[0]}">복사</button><button data-go="party">2시간 코스에서 쓰기</button></div><p class="cpm" aria-live="polite"></p>`:'');
 $('cons').innerHTML=CON.map(c=>`<article class="con" id="c-${c[0]}">${conHTML(c,1)}</article>`).join('');
 $('toc').innerHTML=CON.map(c=>`<button data-go="c-${c[0]}">${c[1]}</button>`).join('');
 const open=k=>{$('dc').innerHTML=conHTML(by(k));$('dc').firstChild.id='dt';$('dm').dataset.k=k;$('dlg').showModal();$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0};
 $('dx').onclick=()=>$('dlg').close();$('dm').onclick=()=>{$('dlg').close();go('c-'+$('dm').dataset.k)};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('road').innerHTML=[[5,'메뉴 개발','아이디어를 기획서로, 언어와 구조 고르기, 살아 있는 문서'],[8,'가게 열기','GitHub 장부, 게임 만들기, 인터넷에 올리기, 휴대폰 앱으로'],[12,'직원 늘리기','PC와 폰 이어받기, Cowork, 브라우저 맡기기, 예약, 개인 비서'],[17,'본사 시스템','앱의 종류, 데이터 그릇, API 키, 점수판 DB, AI 서비스'],[22,'홍보실','묘사를 키우는 대본, 짧은 영상, 목소리와 자막'],[25,'야간 연구소','AI 팀 짜기, 밤새 새 메뉴 만들기']].map(r=>`<div><h3><a href="class.html#${r[0]}">${r[1]}</a></h3>${r[2]}</div>`).join('');
 
+$('cst').innerHTML=Comic.html('start');
 // 주방 그림
 const kit=$('k1').querySelector('svg');Q('#awn',kit)[0].innerHTML=Array.from({length:12},(_,i)=>`<path d="M${i*60} 46h60v22a30 18 0 0 1-60 0z" fill="${i%2?'#fff':'#c9241a'}"/>`).join('');
 $('k2').innerHTML=kit.outerHTML.replace(/(id="|url\(#)(wall|steel|speck|awn)/g,'$1$2b');
@@ -250,7 +251,7 @@ $('wy').innerHTML=WY.map((w,i)=>`<button>${i+1}. ${w[0]}</button>`).join('');Q('
 
 // 발표 화면: 같은 내용을 한 장씩. 주소는 #d-party-3, #d-shop-3
 let lent=null;const giveBack=()=>{if(lent){lent[1].replaceWith(lent[0]);lent=null}},lend=(id,to)=>{const e=$(id),m=document.createComment('');e.replaceWith(m);lent=[e,m];$(to).append(e)};
-const conS=k=>{const c=by(k);return['',`<h1>${c[1]} = ${c[2]}</h1><p class="lead"><strong>${c[3]}</strong></p><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div>`]};
+const conS=k=>{const c=by(k);return['',`<h1>${c[1]} = ${c[2]}</h1>${Comic.html(k)}<p class="lead"><strong>${c[3]}</strong></p><details class="more"><summary>예시와 자세한 설명</summary><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div></details>`]};
 const kitS=['','<h2>물건마다 AI 용어가 하나씩 숨어 있습니다</h2><div id="ds"></div>',()=>lend('k2','ds')];
 const partyS=()=>[['home',`<h1>온 가족이 여는 AI 분식집</h1><p class="lead">오늘은 주문하고, 맛보고, 고쳐서 나만의 작품을 만듭니다.</p><ol class="lead">${act().map(i=>`<li>${ST[i][0]} ${dur(i)/60}분</li>`).join('')}</ol>`],kitS,
 ...act().flatMap(i=>[['yel',`<h1>${ST[i][0]}</h1><p class="lead">${ST[i][3]}</p><div class="clock" id="dck" role="timer" data-i="${i}"></div><div class="btns"><button class="pri" id="dpl"></button><button data-go="party">진행 도구 열기</button>${ST[i][5].map(k=>`<button data-op="${k}">${by(k)[1]}</button>`).join('')}</div><div class="say lead" style="margin:0">${ST[i][4]}</div>`,()=>{$('dpl').onclick=()=>{S.i===i?$('play').click():set(i,true);tick()};tick()}],...({0:['agent'],1:['prompt'],3:['spec']}[i]||[]).map(conS)]),
