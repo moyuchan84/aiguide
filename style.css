@@ -51,3 +51,10 @@ small{font-size:.86rem;color:var(--soft)}.yel small,.mint small{color:inherit}
 select{font:1rem "Noto Sans KR",sans-serif;min-height:48px;width:100%;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin:.3rem 0 .8rem}
 code{background:var(--card);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}pre.cmd{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.88rem}
 .end{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+/* 발표 화면 */
+.dbar{position:fixed;inset:auto 0 0;z-index:7;height:64px;display:flex;align-items:center;gap:8px;padding:6px max(2vw,10px);background:var(--bg);border-top:1px solid var(--line);font-size:17px}.dbar button{font-size:16px;padding:8px 14px}.dbar span{margin:0 auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deck{overflow:hidden}.deck header.top,.deck .back{display:none!important}
+.slide{height:calc(100dvh - 64px);overflow:auto;outline:none;display:grid;align-content:safe center;padding:clamp(18px,4vh,56px) max(6vw,18px)}
+.slide>*{width:100%;max-width:62rem;margin-inline:auto}.slide h1{font-size:2.5rem;margin-bottom:.4em}.slide h2{font-size:1.9rem}.slide p{max-width:none}.slide .lead{font-size:1.3rem}.slide .stage{max-width:min(62rem,calc((100dvh - 190px)*1.38))}.slide .clock{font-size:4.6rem;margin:.1em 0}.slide .band{padding:0;background:none;color:inherit}.slide ol.big li{margin:.6em 0}
+@media(max-width:480px){.dbar button{padding:8px 11px;font-size:15px}.slide h1{font-size:2rem}}
+.slide .stage{margin-inline:auto}.slide #compare .in>h3,.slide #compare .in>ul{display:none}

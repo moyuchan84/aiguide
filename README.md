@@ -10,4 +10,6 @@
 - [examples/rag](examples/rag): 우리 자료와 DB를 찾아보고 답하는 AI 예제
 - [docs/plan.html](docs/plan.html): 전체 기획서
 
+읽기 화면과 PPT처럼 한 장씩 넘기는 발표 화면이 있습니다. 화살표 키로 넘기고 F로 전체 화면, Esc로 끝냅니다. 두 화면은 같은 내용을 씁니다.
+
 저장소를 통째로 내려받아 index.html을 브라우저로 열면 됩니다.
