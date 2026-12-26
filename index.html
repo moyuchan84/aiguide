@@ -4,25 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 분식집</title>
-<meta name="claude:search" content="온 가족이 휴대폰으로 함께 AI를 배우는 한국어 실습 페이지. 타이머가 있는 2시간 코스(팀 짜기, 종이 놀이, 주문서 만들기, 상장)와 분식집 그림으로 프롬프트, 에이전트, Skills, MCP를 설명하는 자세한 안내가 이어져 있다. 빨강, 노랑, 초록의 분식집 그림. 가족 워크숍 진행 도구, AI 입문 가이드.">
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="AI를 채팅과 검색으로만 쓰던 사람을 위한 한국어 강의 사이트. 2시간 강의 슬라이드, 발표자 메모, 참가자 실습지, 진행 도구, 용어 15개, 설치 안내, 심화 단원 22개.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><span class="dh">AI 분식집</span><button data-go="home">처음</button><button data-go="party">2시간</button><button data-go="shop">자세히</button><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
+<header class="top"><span class="dh">AI 분식집</span><button data-go="home">처음</button><a href="lecture.html">강의</a><button data-go="party">진행</button><button data-go="shop">용어</button><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
 
 <main>
 <section id="deck" class="view" hidden></section>
-<section id="home" class="view"><div class="band home"><div class="in grid two" style="align-items:center">
-<div><h1>온 가족이 여는 AI 분식집</h1><p style="margin-top:14px">AI에게 묻기만 하던 사람도 오늘은 주문하고, 맛보고, 고쳐서 나만의 작품을 만듭니다.</p>
-<div class="doors"><button class="door" data-go="party"><span class="dh">2시간 코스</span>가족이 모인 날 바로 시작합니다. 타이머와 놀이 도구가 들어 있습니다.</button><button class="door" data-go="shop"><span class="dh">자세히 배우기</span>분식집 차림표로 AI 용어를 하나씩 익힙니다.</button></div>
-<p style="margin-top:18px">두 코스는 이어져 있습니다. 2시간 코스를 하다가 궁금한 말을 누르면 자세한 설명이 펼쳐집니다. 차림표를 눌러도 됩니다.</p><div class="btns"><button data-go="d-party-1">발표 화면으로 보기</button><a class="btn" style="color:inherit" href="setup.html">설치 따라 하기</a></div></div>
-<div class="stage" id="k1"></div>
-</div></div><div class="band"><div class="in"><h2>이런 이야기입니다</h2><div id="cst"></div></div></div></section>
+<section id="home" class="view"><div class="band home"><div class="in"><h1>AI에게 묻는 것에서<br>맡기는 것으로</h1><p class="lead" style="margin:18px 0 22px">채팅과 검색만 쓰던 사람이 두 시간 뒤 자기 작품 하나를 들고 나가는 강의입니다.</p><div class="btns"><a class="btn pri" href="lecture.html">강의 시작</a><a class="btn" href="practice.html">참가자 실습지</a></div></div></div>
+<div class="band"><div class="in"><h2>무엇이 달라지나</h2><div id="cst"></div></div></div>
+<div class="band yel"><div class="in"><h2>더 필요한 것</h2><div class="doors"><button class="door" data-go="party"><span class="dh">진행 도구</span>팀 짜기, 타이머, 그림 카드, 상장. 진행하는 사람이 씁니다.</button><a class="door" href="setup.html"><span class="dh">설치 따라 하기</span>공식 링크와 누를 곳을 순서대로 봅니다.</a><a class="door" href="class.html"><span class="dh">심화 단원 22개</span>기획, 공개, 자동화, 데이터, 영상, AI 팀까지 혼자 배웁니다.</a></div></div></div>
+<div class="band"><div class="in"><h2>용어 15개</h2><p>강의에서 들은 말이 헷갈리면 눌러 보세요.</p><div id="k1"></div></div></div></section>
 
 <section id="party" class="view" hidden>
 <div class="band yel"><div class="in">
-<div class="btns"><div class="btns" id="mode" role="group" aria-label="코스 길이" style="margin:0"></div><button data-go="d-party-1">TV에 발표 화면으로 띄우기</button></div>
+<div class="btns"><div class="btns" id="mode" role="group" aria-label="코스 길이" style="margin:0"></div><a class="btn" style="color:inherit" href="lecture.html">강의 화면 열기</a></div>
 <div class="grid two" style="align-items:center">
 <div><h1 id="stt"></h1><p id="sts" style="margin:.4rem 0 0"></p></div>
 <div><div class="clock" id="clk" role="timer"></div><p id="cks" aria-live="polite" style="margin:.2rem 0 .7rem"></p>
@@ -37,7 +35,7 @@
 </section>
 
 <section id="shop" class="view" hidden>
-<div class="band home"><div class="in grid two" style="align-items:center"><div><h1>분식집으로 배우는 AI 용어</h1><p style="margin-top:14px">AI가 일하는 모습을 분식집 하나로 설명합니다. 차림표를 누르면 그 설명으로 내려갑니다. 순서대로 읽어도 되고, 궁금한 것만 봐도 됩니다.</p><div class="btns"><button data-go="d-shop-1">발표 화면으로 보기</button></div></div><div class="stage" id="k2"></div></div></div>
+<div class="band home"><div class="in grid two" style="align-items:center"><div><h1>AI 용어 15개</h1><p style="margin-top:14px">AI가 일하는 모습을 분식집 하나로 설명합니다. 용어를 누르면 그 설명으로 내려갑니다. 순서대로 읽어도 되고, 궁금한 것만 봐도 됩니다.</p><div class="btns"><button data-go="d-shop-1">발표 화면으로 보기</button></div></div><div id="k2"></div></div></div>
 <div class="band"><div class="in"><div class="btns chips" id="toc"></div><div class="btns"><button class="pri" data-go="compare">연결 전과 후 비교</button><button class="pri" data-go="lab">Skill 만들기 실습</button><button class="pri" data-go="mcplab">배달문 열기 실습</button><button class="pri" data-go="raglab">우리 자료로 답하기 실습</button></div><div id="cons"></div></div></div>
 <div class="band yel" id="compare"><div class="in"><h2>연결하기 전과 후, 무엇이 달라질까</h2><p>같은 부탁을 다섯 가지 방법으로 합니다. 버튼을 눌러 같은 자리가 어떻게 바뀌는지 보세요. <strong>부탁: “토요일 가족모임 안내문을 써 줘.”</strong></p>
 <div class="btns" id="cm" role="group" aria-label="연결 방식"></div>
@@ -108,27 +106,27 @@ const CON=[
 ['clock','알람','스케줄러','정한 시간에 AI가 일을 시작하게 합니다.','새벽에 재료를 다듬어 두면 아침 장사가 편합니다. “매주 월요일 아침에 이번 주 할 일을 정리해 줘”처럼 맡깁니다. 메일 보내기나 결제처럼 되돌릴 수 없는 일은 <strong>초안까지만</strong> 시킵니다. Claude에서는 유료 요금제 기능입니다.','매주 같은 부탁을 직접 입력하기','월요일 아침 요약을 예약해 두고 확인만 하기','내가 매주 반복하는 일을 물어보고, 예약해도 안전한 것만 골라 줘.','오늘은 타이머가 알람 역할을 합니다.'],
 ['phone','휴대폰','이어받기','PC에서 하던 일을 휴대폰에서, 휴대폰에서 하던 일을 PC에서 이어 갑니다.','가게 밖에서도 주방에 전화할 수 있습니다. Claude 앱의 채팅은 같은 계정이면 PC에서도 보입니다. 코드 작업은 <strong>서버에서 돌리면 PC를 꺼도 되고, 내 PC에서 돌리면 켜 두어야</strong> 합니다. 코드 작업은 유료 요금제가 필요합니다.','파일을 메일로 나에게 보내기','같은 계정으로 열어 이어서 하기','오늘 휴대폰에서 만든 것을 노트북에서 더 다듬으려면 무엇부터 하면 좋을지 알려 줘.','오늘 만든 작품은 집에 가서 노트북으로 이어서 고칠 수 있습니다.']];
 const by=k=>CON.find(c=>c[0]===k);
-const conHTML=(c,full)=>`<h3>${c[1]} = ${c[2]}</h3>${Story.html(c[0])}<p class="key">${c[3]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div><details class="more"><summary>조금 더 자세히</summary><p>${c[4]}</p><p><strong>2시간 코스에서는:</strong> ${c[8]}</p></details>`+(full?`<p><strong>직접 해 보기</strong></p><pre>${c[7]}</pre><div class="btns"><button data-cp="${c[0]}">복사</button><button data-go="party">2시간 코스에서 쓰기</button></div><p class="cpm" aria-live="polite"></p>`:'');
+const conHTML=(c,full)=>`<h3>${c[2]}<small>분식집의 ${c[1]}</small></h3>${Story.html(c[0])}<p class="key">${c[3]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div><details class="more"><summary>조금 더 자세히</summary><p>${c[4]}</p><p><strong>2시간 코스에서는:</strong> ${c[8]}</p></details>`+(full?`<p><strong>직접 해 보기</strong></p><pre>${c[7]}</pre><div class="btns"><button data-cp="${c[0]}">복사</button><button data-go="party">2시간 코스에서 쓰기</button></div><p class="cpm" aria-live="polite"></p>`:'');
 $('cons').innerHTML=CON.map(c=>`<article class="con" id="c-${c[0]}">${conHTML(c,1)}</article>`).join('');
-$('toc').innerHTML=CON.map(c=>`<button data-go="c-${c[0]}">${c[1]}</button>`).join('');
+$('toc').innerHTML=CON.map(c=>`<button data-go="c-${c[0]}">${c[2]}</button>`).join('');
 const open=k=>{$('dc').innerHTML=conHTML(by(k));$('dc').firstChild.id='dt';$('dm').dataset.k=k;$('dlg').showModal();$('dt').tabIndex=-1;$('dt').focus();$('dlg').scrollTop=0};
 $('dx').onclick=()=>$('dlg').close();$('dm').onclick=()=>{$('dlg').close();go('c-'+$('dm').dataset.k)};$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('road').innerHTML=[[5,'메뉴 개발','아이디어를 기획서로, 언어와 구조 고르기, 살아 있는 문서'],[8,'가게 열기','GitHub 장부, 게임 만들기, 인터넷에 올리기, 휴대폰 앱으로'],[12,'직원 늘리기','PC와 폰 이어받기, Cowork, 브라우저 맡기기, 예약, 개인 비서'],[17,'본사 시스템','앱의 종류, 데이터 그릇, API 키, 점수판 DB, AI 서비스'],[22,'홍보실','묘사를 키우는 대본, 짧은 영상, 목소리와 자막'],[25,'야간 연구소','AI 팀 짜기, 밤새 새 메뉴 만들기']].map(r=>`<div><h3><a href="class.html#${r[0]}">${r[1]}</a></h3>${r[2]}</div>`).join('');
 
 $('cst').innerHTML=Story.html('start');
-// 벽 메뉴판
-const board=(id,fn)=>{$(id).innerHTML=`<div class="board"><p>차림표 <small>누르면 설명이 나옵니다</small></p><div>${CON.map(c=>`<button data-k="${c[0]}">${c[1]}<span>${c[2]}</span></button>`).join('')}</div></div>`;Q('button',$(id)).forEach(b=>b.onclick=()=>fn(b.dataset.k))};
+// 용어 목록
+const board=(id,fn)=>{$(id).innerHTML=`<div class="terms">${CON.map(c=>`<button data-k="${c[0]}">${c[2]}<span>${c[1]}</span></button>`).join('')}</div>`;Q('button',$(id)).forEach(b=>b.onclick=()=>fn(b.dataset.k))};
 board('k1',open);board('k2',k=>view==='deck'?open(k):go('c-'+k));
 
 // 2시간 코스. 이름, 2시간판 분, 1시간판 분, 한 줄, 읽어 줄 말, 개념, 도구
 const ST=[
-['모이기',10,0,'휴대폰 한 대에 두세 명씩 팀을 짭니다.','오늘 우리는 AI 분식집을 엽니다. 어르신은 비법을 주고, 아이는 메뉴를 정하고, 어른은 주방장이 되어 입력합니다.',['agent','harness'],'team'],
-['종이 놀이',15,10,'한 사람은 말로만 설명하고, 나머지는 듣고 그립니다.','설명하는 사람은 물건 이름을 말할 수 없습니다. 모양만 말하세요. 다 그리면 동시에 보여 줍니다. 많이 다를수록 재미있습니다!',['prompt'],'cards'],
+['모이기',10,0,'휴대폰 한 대에 두세 명씩 팀을 짭니다.','두세 명이 한 팀입니다. 생각은 모두 함께 하고, 입력은 계정 주인인 어른이 합니다.',['agent','harness'],'team'],
+['설명 그리기',15,10,'한 사람은 말로만 설명하고, 나머지는 듣고 그립니다.','설명하는 사람은 물건 이름을 말할 수 없습니다. 모양만 말하세요. 다 그리면 동시에 보여 줍니다.',['prompt'],'cards'],
 ['같은 목표',25,20,'모든 팀이 우리 가족 퀴즈를 만듭니다.','똑같은 목표로 만듭니다. 그런데 결과는 다를 거예요. 어디가 왜 다른지 찾아봅시다.',['prompt','rag','agent','fix'],'quiz'],
-['간식',10,0,'만들고 싶은 것을 한 문장으로 말합니다.','돌아가면서 말해 봅시다. “나는 누구를 위해 무엇을 만들고 싶다.” 아직 휴대폰은 내려놓습니다.',['spec'],'wish'],
-['나만의 메뉴',35,20,'각자 자기 작품을 만듭니다. 한 번 만들고, 두 번 고칩니다.','이제 자기만의 메뉴를 만듭니다. 새 대화를 열고 주문서를 붙여 넣으세요. 고치는 기회는 두 번입니다. 신중하게!',['spec','fix','context'],'order'],
-['시식회',20,10,'만든 사람이 아니라 다른 가족이 써 봅니다.','만든 사람은 조용히 지켜봅니다. 써 본 사람은 좋았던 점 하나, 궁금한 점 하나를 말해 주세요.',['fix','pages'],'taste'],
-['남기기',5,0,'상을 주고, 가장 좋았던 주문을 적어 둡니다.','모두가 상을 받습니다. 오늘 가장 잘 통한 주문 한 줄도 남겨 둡시다. 우리 가족의 첫 레시피입니다.',['skills','phone','repo'],'award']];
+['휴식',10,0,'만들고 싶은 것을 한 문장으로 말합니다.','돌아가면서 말해 봅시다. “나는 누구를 위해 무엇을 만들고 싶다.” 아직 휴대폰은 내려놓습니다.',['spec'],'wish'],
+['나의 작품',35,20,'각자 자기 작품을 만듭니다. 한 번 만들고, 두 번 고칩니다.','이제 각자 만듭니다. 새 대화를 열고 부탁을 붙여 넣으세요. 고치는 기회는 두 번입니다.',['spec','fix','context'],'order'],
+['발표',20,10,'만든 사람이 아니라 다른 가족이 써 봅니다.','만든 사람은 조용히 지켜봅니다. 써 본 사람은 좋았던 점 하나, 궁금한 점 하나를 말해 주세요.',['fix','pages'],'taste'],
+['정리',5,0,'상을 주고, 가장 좋았던 주문을 적어 둡니다.','모두가 상을 받습니다. 오늘 가장 잘 통한 부탁 한 줄도 적어 둡시다.',['skills','phone','repo'],'award']];
 const dur=i=>ST[i][S.mode===60?2:1]*60,act=()=>ST.map((_,i)=>i).filter(i=>dur(i));
 if(S.left==null)S.left=dur(S.i)||dur(act()[0]);
 const left=()=>S.run?Math.round((S.end-Date.now())/1000):S.left,fm=t=>{const a=Math.abs(t);return(t<0?'+':'')+(a/60|0)+':'+String(a%60).padStart(2,'0')};
@@ -164,7 +162,7 @@ let refresh=null;
 const draw=()=>{const s=ST[S.i],a=act();$('stt').textContent=s[0];$('sts').textContent=s[3];
 $('trk').innerHTML=a.map((i,n)=>`<button data-i="${i}" ${i===S.i?'aria-current="step"':''} class="${a.indexOf(S.i)>n?'done':''}" aria-label="${n+1}. ${ST[i][0]} ${dur(i)/60}분">${n+1}<span>&nbsp;${ST[i][0]}</span></button>`).join('');Q('#trk button').forEach(b=>b.onclick=()=>set(+b.dataset.i,S.run));
 $('nx').disabled=a.at(-1)===S.i;Q('#mode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mode));
-$('body').innerHTML=`<div class="grid wide"><div>${TOOL[s[6]][0]()}</div><div><div class="say"><b>진행자가 읽어 주세요</b>${s[4]}</div><h3>더 알고 싶은 말</h3><p>누르면 분식집 설명이 펼쳐집니다. 타이머는 계속 흐릅니다.</p><div class="btns chips">${s[5].map(k=>`<button data-op="${k}">${by(k)[1]} · ${by(k)[2]}</button>`).join('')}</div></div></div>`;
+$('body').innerHTML=`<div class="grid wide"><div>${TOOL[s[6]][0]()}</div><div><div class="say"><b>진행자가 읽어 주세요</b>${s[4]}</div><h3>더 알고 싶은 말</h3><p>누르면 설명이 펼쳐집니다. 타이머는 계속 흐릅니다.</p><div class="btns chips">${s[5].map(k=>`<button data-op="${k}">${by(k)[2]}</button>`).join('')}</div></div></div>`;
 refresh=TOOL[s[6]][1]()||null;$('prep').hidden=!!S.used&&S.i!==act()[0];tick();bar()};
 $('body').addEventListener('input',e=>{if(e.target.id){S.f[e.target.id]=e.target.value;save();refresh&&refresh()}});
 const CH=['어른마다 앱을 새 버전으로 올리고 자기 계정으로 로그인했다','설정의 기능 항목에서 코드 실행과 파일 만들기가 켜져 있다','휴대폰마다 퀴즈를 하나씩 만들고 눌러 봤다','받아쓰기를 시험하고 마이크를 허용했다','종이와 펜을 사람 수만큼 준비했다','충전기와 와이파이를 확인했다','노트북을 쓴다면 TV 연결과 링크 공유를 시험했다'];
@@ -231,19 +229,16 @@ const WY=[['질문만','AI가 가진 것은 일반 상식뿐','AI는 많은 글�
 const why=i=>{const on=(n,b,t)=>`<div class="${n?'on':''}"><b>${b}</b>${n?t:'비어 있음'}</div>`,m=t=>i>=2?`<mark>${t}</mark>`:t;$('wc').innerHTML='<h3>조리대 (컨텍스트)</h3>'+on(i>=1,'찾은 자료',`환불 규칙: 포장 음식은 ${m('받은 날')} 영수증을 가져오면 ${m('환불')}한다.`)+on(true,'질문',`${m('어제')} 포장해 간 김밥을 안 뜯었는데 ${m('환불')}돼요?`)+on(i>=3,'해석','받은 날 = 어제 → 오늘은 기한이 지남')+on(i===0||i===4,'답 (미리 쓴 예시)',i?'죄송하지만 환불은 받으신 날에만 가능해서, 어제 가져가신 김밥은 어렵습니다. (근거: 환불 규칙)':'보통 뜯지 않으셨다면 환불이 가능할 수 있습니다. 가게에 문의해 보세요.');$('wt').textContent=WY[i][1];$('wd').innerHTML=WY[i][2];Q('#wy button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
 $('wy').innerHTML=WY.map((w,i)=>`<button>${i+1}. ${w[0]}</button>`).join('');Q('#wy button').forEach((b,i)=>b.onclick=()=>why(i));why(0);
 
-// 발표 화면: 같은 내용을 한 장씩. 주소는 #d-party-3, #d-shop-3
+// 용어 발표 화면: 같은 내용을 한 장씩. 주소는 #d-shop-3. 두 시간 강의는 lecture.html
 let lent=null;const giveBack=()=>{if(lent){lent[1].replaceWith(lent[0]);lent=null}},lend=(id,to)=>{const e=$(id),m=document.createComment('');e.replaceWith(m);lent=[e,m];$(to).append(e)};
-const conS=k=>{const c=by(k);return['',`<h1>${c[1]} = ${c[2]}</h1>${Story.html(k)}<p class="lead"><strong>${c[3]}</strong></p><details class="more"><summary>예시와 자세한 설명</summary><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div></details>`]};
-const kitS=['','<h2>오늘의 차림표: 분식집 말과 AI 용어</h2><div id="ds"></div>',()=>lend('k2','ds')];
-const partyS=()=>[['home',`<h1>온 가족이 여는 AI 분식집</h1><p class="lead">오늘은 주문하고, 맛보고, 고쳐서 나만의 작품을 만듭니다.</p><ol class="lead">${act().map(i=>`<li>${ST[i][0]} ${dur(i)/60}분</li>`).join('')}</ol>`],kitS,
-...act().flatMap(i=>[['yel',`<h1>${ST[i][0]}</h1><p class="lead">${ST[i][3]}</p><div class="clock" id="dck" role="timer" data-i="${i}"></div><div class="btns"><button class="pri" id="dpl"></button><button data-go="party">진행 도구 열기</button>${ST[i][5].map(k=>`<button data-op="${k}">${by(k)[1]}</button>`).join('')}</div><div class="say lead" style="margin:0">${ST[i][4]}</div>`,()=>{$('dpl').onclick=()=>{S.i===i?$('play').click():set(i,true);tick()};tick()}],...({0:['agent'],1:['prompt'],3:['spec']}[i]||[]).map(conS)]),
-['home','<h1>오늘 영업을 마칩니다</h1><p class="lead">좋은 주문을 하고, 맛보고, 고칠 곳을 말했습니다. AI와 일하는 방법은 이것이 전부입니다.</p><div class="btns"><a class="btn" style="color:inherit" href="class.html#0p1">다음 이야기: 심화 단원</a></div>']];
-const shopS=()=>[['home','<h1>분식집으로 배우는 AI 용어</h1><p class="lead">AI가 일하는 모습을 분식집 하나로 설명합니다.</p>'],kitS,...CON.map(c=>conS(c[0])),['yel','<div id="ds"></div>',()=>lend('compare','ds')],['home','<h1>이제 직접 만들어 봅시다</h1><div class="btns"><button data-go="lab">Skill 만들기 실습</button><button data-go="raglab">우리 자료로 답하기 실습</button><a class="btn" style="color:inherit" href="class.html#0p1">심화 단원</a></div>']];
-const deck=(w,i)=>{const L=w==='party'?partyS():shopS();i=Math.min(L.length,Math.max(1,i))-1;$('deck').innerHTML=`<div class="slide ${L[i][0]}" id="sl">${L[i][1]}</div>`;L[i][2]?.();Deck.show({el:$('sl'),i,n:L.length,go:j=>go(`d-${w}-${j+1}`),exit:()=>go(w)})};
+const conS=k=>{const c=by(k);return['',`<h1>${c[2]}<small>분식집의 ${c[1]}</small></h1>${Story.html(k)}<p class="lead"><strong>${c[3]}</strong></p><details class="more"><summary>예시와 자세한 설명</summary><p>${c[4]}</p><div class="vs"><div><b>아쉬움</b>${c[5]}</div><div><b>좋음</b>${c[6]}</div></div></details>`]};
+const kitS=['','<h2>한눈에 보는 용어 15개</h2><div id="ds"></div>',()=>lend('k2','ds')];
+const shopS=()=>[['home','<h1>AI 용어 15개</h1><p class="lead">AI가 일하는 모습을 분식집 하나로 설명합니다.</p>'],kitS,...CON.map(c=>conS(c[0])),['yel','<div id="ds"></div>',()=>lend('compare','ds')],['home','<h1>이제 직접 만들어 봅시다</h1><div class="btns"><button data-go="lab">Skill 만들기 실습</button><button data-go="raglab">우리 자료로 답하기 실습</button><a class="btn" style="color:inherit" href="class.html#0p1">심화 단원</a></div>']];
+const deck=(w,i)=>{const L=shopS();i=Math.min(L.length,Math.max(1,i))-1;$('deck').innerHTML=`<div class="slide ${L[i][0]}" id="sl">${L[i][1]}</div>`;L[i][2]?.();Deck.show({el:$('sl'),i,n:L.length,go:j=>go(`d-${w}-${j+1}`),exit:()=>go(w)})};
 
 // 화면 이동
 let view='home';const bar=()=>{$('back').hidden=!(view!=='party'&&S.used);document.body.style.paddingBottom=$('back').hidden?'':'84px'};
-const render=()=>{giveBack();$('deck').innerHTML='';const h=location.hash.slice(1),d=h.match(/^d-(party|shop)-(\d+)$/);if(d){view='deck';Q('.view').forEach(v=>v.hidden=v.id!=='deck');bar();deck(d[1],+d[2]);return}Deck.hide();const c=(h.startsWith('c-')&&by(h.slice(2)))||['compare','lab','mcplab','raglab'].includes(h);view=c||h==='shop'?'shop':h==='party'?'party':'home';Q('.view').forEach(v=>v.hidden=v.id!==view);Q('.top [data-go]').forEach(b=>b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));bar();c?$(h).scrollIntoView():scrollTo(0,0)};
+const render=()=>{giveBack();$('deck').innerHTML='';const h=location.hash.slice(1),d=h.match(/^d-(shop)-(\d+)$/);if(/^d-party/.test(h)){location.replace('lecture.html');return}if(d){view='deck';Q('.view').forEach(v=>v.hidden=v.id!=='deck');bar();deck(d[1],+d[2]);return}Deck.hide();const c=(h.startsWith('c-')&&by(h.slice(2)))||['compare','lab','mcplab','raglab'].includes(h);view=c||h==='shop'?'shop':h==='party'?'party':'home';Q('.view').forEach(v=>v.hidden=v.id!==view);Q('.top [data-go]').forEach(b=>b.dataset.go===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));bar();c?$(h).scrollIntoView():scrollTo(0,0)};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};addEventListener('hashchange',render);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]'),o=e.target.closest('[data-op]'),c=e.target.closest('[data-cp]');if(g)go(g.dataset.go);if(o)open(o.dataset.op);if(c)copy(by(c.dataset.cp)[7],c.closest('.con').querySelector('.cpm'))});
 const big=()=>{document.documentElement.classList.toggle('big',!!S.big);$('bigb').setAttribute('aria-pressed',!!S.big)};$('bigb').onclick=()=>{S.big=!S.big;save();big()};

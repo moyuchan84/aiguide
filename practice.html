@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>참가자 실습지 | AI 분식집</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><span class="dh">참가자 실습지</span><a href="#p1">1</a><a href="#p2">2</a><a href="#p3">3</a><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
+<main><div class="band"><div class="in prac">
+<p class="lead">강의를 들으며 차례대로 씁니다. 적은 내용은 이 휴대폰에만 저장됩니다.</p>
+<p><a class="btn" href="setup.html#app">Claude 앱이 아직 없다면</a></p>
+<section id="p1"><h2>실습 1. 말로만 설명하기</h2><p>설명하는 사람만 누르세요. 그림의 이름은 말하지 않습니다.</p><div class="btns"><button class="pri" id="cs">그림 보기</button><button id="cn" hidden>다음 그림</button></div><div id="cv" hidden></div></section>
+<section id="p2"><h2>실습 2. 우리 가족 퀴즈</h2><label for="ev">올해 있었던 일 세 가지</label><textarea id="ev" maxlength="1000" placeholder="6월에 이사했다&#10;막내가 자전거를 배웠다&#10;김장을 40포기 했다"></textarea><label for="rd">누가 풀까요?</label><input id="rd" maxlength="80" placeholder="할머니와 초등학생"><h3>보낼 부탁</h3><pre id="o2"></pre><div class="btns"><button class="pri" data-c="o2">부탁 복사</button></div><p aria-live="polite"></p></section>
+<section id="p3"><h2>실습 3. 나의 작품</h2><p>Claude에서 <strong>새 대화</strong>를 열고 시작합니다.</p>
+<label for="f1">누구를 위해</label><input id="f1" maxlength="80" placeholder="손주"><label for="f2">무엇을</label><input id="f2" maxlength="120" placeholder="김치전 레시피 카드"><label for="f3">꼭 필요한 것</label><input id="f3" maxlength="200" placeholder="재료, 순서 다섯 단계, 실수하기 쉬운 곳"><label for="f4">이번에 뺄 것</label><input id="f4" maxlength="200" placeholder="로그인, 다른 요리"><label for="f5">이러면 성공</label><input id="f5" maxlength="200" placeholder="카드만 보고 한 장 부친다"><h3>보낼 부탁</h3><pre id="o3"></pre><div class="btns"><button class="pri" data-c="o3">부탁 복사</button></div><p aria-live="polite"></p></section>
+<section><h2>고칠 때 쓰는 한 줄</h2><label for="g1">어디가</label><input id="g1" maxlength="80" placeholder="첫 화면 글씨가"><label for="g2">지금 어떤데</label><input id="g2" maxlength="120" placeholder="작아서 할머니가 못 읽으셔"><label for="g3">어떻게</label><input id="g3" maxlength="120" placeholder="두 배로 키워 줘"><pre id="o4"></pre><div class="btns"><button class="pri" data-c="o4">복사</button></div><p aria-live="polite"></p>
+<p><small>Claude는 만 18세 이상만 쓸 수 있습니다. 아이의 생각은 계정 주인인 어른이 입력합니다. 실명, 연락처, 학교 이름은 넣지 않습니다.</small></p></section>
+</div></div></main>
+<script>{
+const $=i=>document.getElementById(i),Q=s=>[...document.querySelectorAll(s)],K='bunsik-practice';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const IN=['ev','rd','f1','f2','f3','f4','f5','g1','g2','g3'],v=i=>$(i).value.trim()||$(i).placeholder;
+const draw=()=>{$('o2').textContent=`휴대폰에서 바로 누르며 푸는 가족 퀴즈를 만들어 줘.\n\n푸는 사람: ${v('rd')}\n올해 있었던 일:\n${v('ev').split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n')}\n\n- 위에 적은 일만으로 객관식 다섯 문제\n- 한 화면에 한 문제, 글씨는 크게\n- 답을 고르면 맞았는지 바로 보여 주고, 마지막에 점수와 다시 하기\n- 내가 적지 않은 사실은 지어내지 말고, 모자라면 먼저 물어봐 줘`;
+$('o3').textContent=`${v('f1')}에게 줄 ${v('f2')}, 이걸 휴대폰에서 바로 여는 작품으로 만들어 줘.\n\n꼭 필요한 것: ${v('f3')}\n이번에 뺄 것: ${v('f4')}\n이러면 성공: ${v('f5')}\n\n- 처음 보는 사람도 설명 없이 쓸 수 있게\n- 모르는 내용은 지어내지 말고, 만들기 전에 궁금한 것을 세 가지까지 물어봐 줘`;
+$('o4').textContent=`${v('g1')} ${v('g2')}. ${v('g3')}. 다른 곳은 그대로 둬.`};
+IN.forEach(i=>{$(i).value=S[i]||'';$(i).oninput=()=>{S[i]=$(i).value;try{localStorage.setItem(K,JSON.stringify(S))}catch{}draw()}});draw();
+Q('[data-c]').forEach(b=>b.onclick=async()=>{const o=b.parentNode.nextElementSibling;try{await navigator.clipboard.writeText($(b.dataset.c).textContent);o.textContent='복사했습니다. Claude 앱에 붙여 넣으세요.'}catch{o.textContent='복사가 막혀 있습니다. 위의 글을 길게 눌러 복사하세요.'}});
+// 그림 카드: 도형만 써서 말로 설명할 수 있게 한다
+const C=['<circle cx="100" cy="100" r="62"/><rect x="138" y="118" width="84" height="84"/><path d="M60 230h190"/>','<path d="M150 30l80 90H70z"/><rect x="90" y="120" width="120" height="110"/><circle cx="150" cy="175" r="24"/>','<rect x="50" y="50" width="200" height="60"/><circle cx="90" cy="180" r="44"/><path d="M170 225l45-80 45 80z"/>','<circle cx="150" cy="140" r="96"/><path d="M150 44v192M54 140h192"/><rect x="164" y="60" width="40" height="40"/>','<path d="M40 230L110 90l60 140zM150 190l50-100 60 140h-90"/><circle cx="235" cy="55" r="24"/>'];let ci=0,on=false;
+const cv=()=>{$('cv').hidden=$('cn').hidden=!on;$('cs').textContent=on?'그림 숨기기':'그림 보기';$('cv').innerHTML=on?`<svg class="pic" viewBox="0 0 300 260" role="img" aria-label="설명할 도형 그림 ${ci+1}" fill="none" stroke="#17202b" stroke-width="5" stroke-linejoin="round">${C[ci]}</svg><p>${ci+1} / ${C.length}</p>`:''};
+$('cs').onclick=()=>{on=!on;cv()};$('cn').onclick=()=>{ci=(ci+1)%C.length;cv()};
+const big=()=>{document.documentElement.classList.toggle('big',!!S.big);$('bigb').setAttribute('aria-pressed',!!S.big)};$('bigb').onclick=()=>{S.big=!S.big;try{localStorage.setItem(K,JSON.stringify(S))}catch{}big()};big();
+}</script>
+</body></html>

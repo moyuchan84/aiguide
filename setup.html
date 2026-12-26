@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 분식집 설치 따라 하기</title>
-<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><span class="dh">AI 분식집</span><a href="index.html">처음</a><a href="class.html">단원</a><a href="setup.html" aria-current="page">설치</a><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
+<header class="top"><span class="dh">AI 분식집</span><a href="index.html">처음</a><a href="lecture.html">강의</a><a href="class.html">단원</a><a href="setup.html" aria-current="page">설치</a><button id="bigb" aria-pressed="false" aria-label="글씨 크게">가+</button></header>
 <main>
 <div class="band yel"><div class="in"><h1>설치 따라 하기</h1><p class="lead" style="margin:.5rem 0 0">다 깔 필요 없습니다. 하고 싶은 것만 고르면 필요한 것만 나옵니다.</p>
 <div class="route" id="rt" role="group" aria-label="무엇을 할까요"></div></div></div>
@@ -19,12 +19,12 @@
 const $=i=>document.getElementById(i),Q=(s,e=document)=>[...e.querySelectorAll(s)],esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const K='bunsik-setup';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}S.ok??={};S.r??=0;S.os??=/Mac/.test(navigator.platform)?1:0;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 // 화면 그림: b 브라우저(주소, 제목, 버튼), s 앱 가게, t 터미널(줄들), a 앱 창(제목, 왼쪽 메뉴, 버튼)
-const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${esc(t)}</text>`,bt=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="#c9241a"/>${tx(x+w/2,y+22,t,'fill="#fff" text-anchor="middle"')}<path d="M${x+w-14} ${y+22}l5 24 6-8 10-1z" fill="#2a1512" stroke="#fff" stroke-width="2"/>`;
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${esc(t)}</text>`,bt=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="17" fill="#0b5d5a"/>${tx(x+w/2,y+22,t,'fill="#fff" text-anchor="middle"')}<path d="M${x+w-14} ${y+22}l5 24 6-8 10-1z" fill="#17202b" stroke="#fff" stroke-width="2"/>`;
 const wrap=(g,l)=>`<svg viewBox="0 0 300 180" role="img" aria-label="${esc(l)}"><rect width="300" height="180" fill="#fff"/>${g}</svg>`;
-const M={b:(u,h,b)=>wrap(`<rect width="300" height="34" fill="#e6d3cc"/><rect x="12" y="7" width="276" height="20" rx="10" fill="#fff"/>${tx(24,22,u,'class="m" fill="#2a1512"')}${tx(150,82,h,'text-anchor="middle" fill="#2a1512" font-weight="700"')}${b?bt(150-Math.max(110,b.length*11+34)/2,104,Math.max(110,b.length*11+34),b):''}`,`${u} 화면에서 ${b||h}`),
-s:(n,d,b)=>wrap(`<rect x="24" y="34" width="70" height="70" rx="16" fill="#d9775a"/><path d="M59 48v42M38 69h42M44 54l30 30M74 54L44 84" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${tx(108,58,n,'fill="#2a1512" font-weight="700"')}${tx(108,80,d,'fill="#6d4a43"')}${bt(24,122,110,b)}`,`앱 가게에서 ${n} ${b}`),
-t:(...l)=>wrap(`<rect width="300" height="180" fill="#1b1210"/><rect width="300" height="26" fill="#4b332d"/><circle cx="16" cy="13" r="5" fill="#ff8d7c"/><circle cx="32" cy="13" r="5" fill="#ffd23f"/><circle cx="48" cy="13" r="5" fill="#8fcbaa"/>${l.map((x,i)=>tx(14,54+i*24,x,`class="m" fill="${i%2?'#8fcbaa':'#fff'}"`)).join('')}`,`터미널 화면: ${l.join(', ')}`),
-a:(m,h,b)=>wrap(`<rect width="86" height="180" fill="#fff0e8"/>${m.map((x,i)=>`${x[0]==='*'?`<rect x="6" y="${16+i*34}" width="74" height="28" rx="8" fill="#ffd23f"/>`:''}${tx(14,36+i*34,x.replace('*',''),'fill="#2a1512"')}`).join('')}${tx(192,72,h,'text-anchor="middle" fill="#2a1512" font-weight="700"')}${b?bt(192-Math.max(100,b.length*11+30)/2,96,Math.max(100,b.length*11+30),b):''}`,`${h}. ${b||m.find(x=>x[0]==='*')?.slice(1)||''} 선택`)};
+const M={b:(u,h,b)=>wrap(`<rect width="300" height="34" fill="#d5dce3"/><rect x="12" y="7" width="276" height="20" rx="10" fill="#fff"/>${tx(24,22,u,'class="m" fill="#17202b"')}${tx(150,82,h,'text-anchor="middle" fill="#17202b" font-weight="700"')}${b?bt(150-Math.max(110,b.length*11+34)/2,104,Math.max(110,b.length*11+34),b):''}`,`${u} 화면에서 ${b||h}`),
+s:(n,d,b)=>wrap(`<rect x="24" y="34" width="70" height="70" rx="16" fill="#d9775a"/><path d="M59 48v42M38 69h42M44 54l30 30M74 54L44 84" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${tx(108,58,n,'fill="#17202b" font-weight="700"')}${tx(108,80,d,'fill="#556170"')}${bt(24,122,110,b)}`,`앱 가게에서 ${n} ${b}`),
+t:(...l)=>wrap(`<rect width="300" height="180" fill="#17202b"/><rect width="300" height="26" fill="#333e4a"/><circle cx="16" cy="13" r="5" fill="#a6b2bf"/><circle cx="32" cy="13" r="5" fill="#cfe3e0"/><circle cx="48" cy="13" r="5" fill="#7fd0c7"/>${l.map((x,i)=>tx(14,54+i*24,x,`class="m" fill="${i%2?'#7fd0c7':'#fff'}"`)).join('')}`,`터미널 화면: ${l.join(', ')}`),
+a:(m,h,b)=>wrap(`<rect width="86" height="180" fill="#f1f4f7"/>${m.map((x,i)=>`${x[0]==='*'?`<rect x="6" y="${16+i*34}" width="74" height="28" rx="8" fill="#cfe3e0"/>`:''}${tx(14,36+i*34,x.replace('*',''),'fill="#17202b"')}`).join('')}${tx(192,72,h,'text-anchor="middle" fill="#17202b" font-weight="700"')}${b?bt(192-Math.max(100,b.length*11+30)/2,96,Math.max(100,b.length*11+30),b):''}`,`${h}. ${b||m.find(x=>x[0]==='*')?.slice(1)||''} 선택`)};
 const win=c=>S.os===0?c[0]:c[1];
 // id, 이름, 왜 필요한가, 분, 링크들, 단계, 막힐 때
 const T=()=>[
