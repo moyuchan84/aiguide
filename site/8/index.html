@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 우리 가족 새해 다짐</title>
+<style>
+:root { --night: #14213d; --sun: #f26b3a; --paper: #fffaf3; --line: #e4dacb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--night); font: 17px/1.6 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+header { background: linear-gradient(var(--night), #37436b 70%, #a8566b); color: #fff; padding: 34px 22px 26px; position: relative; overflow: hidden; }
+header::after { content: ""; position: absolute; right: 24px; top: 26px; width: 66px; height: 66px; border-radius: 50%; background: var(--sun); }
+h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+h1 b { display: block; font-size: 54px; letter-spacing: -2px; }
+header p { margin: 10px 0 0; }
+main { max-width: 640px; margin: auto; padding: 20px 18px 40px; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+li strong { color: #b8451a; }
+button, input { font: inherit; min-height: 46px; border-radius: 10px; border: 1px solid var(--night); padding: 8px 14px; background: #fff; color: inherit; }
+button { background: var(--night); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+form { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; margin-bottom: 18px; }
+form button { grid-column: 1 / -1; background: var(--sun); border-color: var(--sun); color: #14213d; font-weight: 700; }
+label.done { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+label.done input { width: 24px; min-height: 24px; flex: none; accent-color: var(--sun); }
+.ok span { text-decoration: line-through; opacity: .6; }
+.share { width: 100%; background: transparent; color: var(--night); }
+.gate { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.gate input { width: 100%; margin: 8px 0; }
+.msg { color: #a3301c; min-height: 1.6em; margin: 0; }
+.mode { font-size: 14px; opacity: .75; }
+li button { min-height: 38px; padding: 4px 12px; margin-top: 8px; font-size: 15px; background: #fff; color: var(--night); }
+.cheer { background: #fdeee4; border-radius: 8px; padding: 8px 12px; margin: 8px 0 0; }
+.news { background: var(--night); color: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px; }
+.news p { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+<h1><b>2027</b> 우리 가족 새해 다짐</h1>
+<p id="count"></p>
+</header>
+<main>
+<section class="gate" id="gate">
+<label for="code">가족 암호</label>
+<input id="code" autocomplete="off">
+<button id="enter">들어가기</button>
+<p class="msg" id="gatemsg" role="alert"></p>
+</section>
+<div id="board" hidden>
+<section class="news"><strong>이번 주 소식</strong><p id="news"></p></section>
+<form id="form">
+<input id="who" placeholder="이름" aria-label="이름" maxlength="10" required>
+<input id="text" placeholder="올해 해 볼 것" aria-label="올해 해 볼 것" maxlength="60" required>
+<button>다짐 추가</button>
+</form>
+<p class="msg" id="msg" role="alert"></p>
+<ul id="list"></ul>
+<button class="share" id="share">가족에게 주소 보내기</button>
+</div>
+<p class="mode" id="mode"></p>
+</main>
+<script src="config.js"></script>
+<script src="practice.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let goals = [];
+
+// 서버 창구에 부탁하는 함수. config.js에 주소가 없으면 연습 서버를 쓴다
+const codeKey = 'dajim-code' + location.hash;
+let code = '';
+async function ask(name, args) {
+  if (!CONFIG.url) return practice(name, { code, ...args });
+  const r = await fetch(`${CONFIG.url}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', apikey: CONFIG.key },
+    body: JSON.stringify({ code, ...args }),
+  });
+  const data = await r.json().catch(() => null);
+  if (!r.ok) throw Error(data?.message ?? '서버가 답하지 않습니다');
+  return data;
+}
+async function load() {
+  const board = await ask('list_board');
+  goals = board.goals;
+  $('news').textContent = board.news ?? '일요일 저녁에 첫 소식이 올라옵니다.';
+  draw();
+}
+// 부탁하고, 되면 새 목록을 받고, 안 되면 이유를 보여 준다
+async function run(name, args) {
+  $('msg').textContent = '';
+  try { await ask(name, args); await load(); return true; }
+  catch (e) { $('msg').textContent = e.message; return false; }
+}
+
+function draw() {
+  $('list').replaceChildren(...goals.map((g) => {          // 반복: 다짐마다
+    const li = document.createElement('li');
+    if (g.done) li.className = 'ok';                       // 조건: 해냈으면
+    const label = document.createElement('label');
+    label.className = 'done';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = g.done;
+    box.onchange = () => run('check_goal', { goal_id: g.id, is_done: box.checked });
+    const span = document.createElement('span');
+    const who = document.createElement('strong');
+    who.textContent = g.who;
+    span.append(who, ' ' + g.text);
+    label.append(box, span);
+    li.append(label);
+    if (g.cheer) {
+      const p = document.createElement('p');
+      p.className = 'cheer';
+      p.textContent = g.cheer;
+      li.append(p);
+    } else if (!g.done) {
+      const b = document.createElement('button');
+      b.textContent = 'AI에게 응원 받기';
+      b.onclick = () => cheer(g.id, b);
+      li.append(b);
+    }
+    return li;
+  }));
+  const done = goals.filter((g) => g.done).length;
+  $('count').textContent = `다짐 ${goals.length}개 가운데 ${done}개를 해냈습니다`;
+}
+
+// AI를 부르는 일은 서버 함수(cheer)가 한다. AI 키는 화면에 없다
+async function cheer(id, button) {
+  button.disabled = true;
+  button.textContent = 'AI가 쓰는 중입니다';
+  $('msg').textContent = '';
+  try {
+    if (!CONFIG.url) await practice('cheer', { code, goal_id: id });
+    else {
+      const r = await fetch(`${CONFIG.url}/functions/v1/cheer`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', apikey: CONFIG.key },
+        body: JSON.stringify({ code, goal_id: id }),
+      });
+      if (!r.ok) throw Error((await r.json().catch(() => null))?.error ?? 'AI가 답하지 않습니다');
+    }
+    await load();
+  } catch (e) { $('msg').textContent = e.message; draw(); }
+}
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  if (await run('add_goal', { who: $('who').value, goal: $('text').value })) $('text').value = '';
+};
+
+async function enter(c) {
+  code = c;
+  $('gatemsg').textContent = '';
+  try {
+    await load();
+    $('gate').hidden = true;
+    $('board').hidden = false;
+    try { localStorage.setItem(codeKey, c); } catch {}
+  } catch (e) { $('gatemsg').textContent = e.message; }
+}
+$('enter').onclick = () => enter($('code').value.trim());
+$('code').onkeydown = (e) => { if (e.key === 'Enter') $('enter').click(); };
+
+// 다른 가족이 적은 것을 다시 받아 온다. 글을 쓰는 중이거나 화면을 안 볼 때는 쉰다
+const refresh = () => { if (!$('board').hidden && !document.hidden) load().catch(() => {}); };
+setInterval(refresh, 15000);
+if (!CONFIG.url) {
+  $('code').value = PRACTICE_CODE;
+  $('mode').textContent = '연습 서버로 도는 중입니다. 이 브라우저 안에서만 함께 보입니다.';
+  addEventListener('storage', refresh);
+}
+let saved = '';
+try { saved = localStorage.getItem(codeKey) ?? ''; } catch {}
+if (saved) enter(saved);
+
+$('share').onclick = async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+    else { await navigator.clipboard.writeText(location.href); $('share').textContent = '주소를 복사했습니다'; }
+  } catch (e) { if (e.name !== 'AbortError') $('share').textContent = '주소창의 주소를 복사해 보내 주세요'; }
+};
+</script>
+</body>
+</html>

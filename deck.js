@@ -11,7 +11,7 @@ const move=d=>{if(d>0&&s<L.length||d<0&&s>0){step(s+d);o.step?.(s);return}const 
 const full=()=>document.fullscreenElement?document.exitFullscreen():H.requestFullscreen?.().catch(()=>{});
 B('p').onclick=()=>move(-1);B('n').onclick=()=>move(1);B('f').onclick=full;B('x').onclick=()=>o.exit();
 document.addEventListener('fullscreenchange',()=>{B('f').textContent=document.fullscreenElement?'창으로 보기':'전체 화면'});
-addEventListener('resize',fit);document.fonts?.ready.then(fit);
+addEventListener("resize",fit);document.addEventListener("click",()=>o&&setTimeout(fit));document.fonts?.ready.then(fit);
 addEventListener('keydown',e=>{if(!o||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest?.('input,textarea,select'))return;
 const k=e.key;if(k==='ArrowRight'||k==='PageDown')move(1);else if(k===' '&&!e.target.closest?.('button,a,summary'))move(1);else if(k==='ArrowLeft'||k==='PageUp')move(-1);else if(k==='Home')o.go(0,0);else if(k==='End')o.go(o.n-1,0);else if(k==='Escape')o.exit();else if(k==='f'||k==='F')full();else if(o.keys?.[k.toLowerCase()])o.keys[k.toLowerCase()]();else return;e.preventDefault()});
 return{move,step,show(x){o=x;b.hidden=false;document.body.classList.add('deck');L=[...x.el.querySelectorAll('.st')];step(x.s??pend);pend=0;b.querySelector('span').innerHTML=`${x.label?`<em>${x.label}</em>`:''}${x.i+1} / ${x.n}`;b.querySelector('i').style.width=(x.i+1)/x.n*100+'%';x.el.tabIndex=-1;fit();x.el.scrollTop=0;x.el.focus({preventScroll:true})},

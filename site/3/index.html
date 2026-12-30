@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 우리 가족 새해 다짐</title>
+<style>
+:root { --night: #14213d; --sun: #f26b3a; --paper: #fffaf3; --line: #e4dacb; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--night); font: 17px/1.6 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+header { background: linear-gradient(var(--night), #37436b 70%, #a8566b); color: #fff; padding: 34px 22px 26px; position: relative; overflow: hidden; }
+header::after { content: ""; position: absolute; right: 24px; top: 26px; width: 66px; height: 66px; border-radius: 50%; background: var(--sun); }
+h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+h1 b { display: block; font-size: 54px; letter-spacing: -2px; }
+header p { margin: 10px 0 0; }
+main { max-width: 640px; margin: auto; padding: 20px 18px 40px; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+li strong { color: #b8451a; }
+button, input { font: inherit; min-height: 46px; border-radius: 10px; border: 1px solid var(--night); padding: 8px 14px; background: #fff; color: inherit; }
+button { background: var(--night); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+form { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; margin-bottom: 18px; }
+form button { grid-column: 1 / -1; background: var(--sun); border-color: var(--sun); color: #14213d; font-weight: 700; }
+label.done { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+label.done input { width: 24px; min-height: 24px; flex: none; accent-color: var(--sun); }
+.ok span { text-decoration: line-through; opacity: .6; }
+</style>
+</head>
+<body>
+<header>
+<h1><b>2027</b> 우리 가족 새해 다짐</h1>
+<p id="count"></p>
+</header>
+<main>
+<form id="form">
+<input id="who" placeholder="이름" aria-label="이름" maxlength="10" required>
+<input id="text" placeholder="올해 해 볼 것" aria-label="올해 해 볼 것" maxlength="60" required>
+<button>다짐 추가</button>
+</form>
+<ul id="list"></ul>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let goals = [
+  { id: 1, who: '아빠', text: '저녁 먹고 20분 걷기', done: false },
+  { id: 2, who: '할머니', text: '사진 앨범 한 권 정리하기', done: true },
+  { id: 3, who: '하늘', text: '줄넘기 2단 뛰기 성공하기', done: false },
+];
+
+function draw() {
+  $('list').replaceChildren(...goals.map((g) => {          // 반복: 다짐마다
+    const li = document.createElement('li');
+    if (g.done) li.className = 'ok';                       // 조건: 해냈으면
+    const label = document.createElement('label');
+    label.className = 'done';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = g.done;
+    box.onchange = () => { g.done = box.checked; draw(); };
+    const span = document.createElement('span');
+    const who = document.createElement('strong');
+    who.textContent = g.who;
+    span.append(who, ' ' + g.text);
+    label.append(box, span);
+    li.append(label);
+    return li;
+  }));
+  const done = goals.filter((g) => g.done).length;
+  $('count').textContent = `다짐 ${goals.length}개 가운데 ${done}개를 해냈습니다`;
+}
+
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  goals.push({ id: Date.now(), who: $('who').value.trim(), text: $('text').value.trim(), done: false });
+  $('text').value = '';
+  draw();
+};
+draw();
+</script>
+</body>
+</html>
